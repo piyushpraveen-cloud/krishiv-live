@@ -127,6 +127,21 @@ input,select,textarea{font:16px Nunito,sans-serif;padding:12px 14px;border:3px s
 .soon{position:absolute;inset:0;display:grid;place-items:center;background:#ffffffd9;font:700 18px Fredoka,sans-serif;border-radius:10px;padding:10px}
 footer{background:var(--ink);color:#fff;text-align:center}
 footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
+/* christmas lights, poppers, carols */
+.lights{position:absolute;top:0;left:0;right:0;height:46px;z-index:3;pointer-events:none;overflow:hidden}
+.lights svg{width:100%;height:100%}
+.bulb{animation:twinkle 1.6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:1}to{opacity:.25}}
+.popper{position:absolute;bottom:clamp(40px,7vw,90px);z-index:5;width:clamp(64px,9vw,110px);background:none;border:0;padding:0;cursor:pointer}
+.popper svg{width:100%;display:block}
+.popper.l{left:max(3vw,10px);transform:rotate(-20deg)}
+.popper.r{right:max(3vw,10px);transform:scaleX(-1) rotate(-20deg)}
+.popper:active svg{transform:scale(.9)}
+.music{position:fixed;left:14px;bottom:14px;z-index:40;background:#c8102e;color:#fff;border-color:#fff;box-shadow:0 5px 0 #7a0a1c}
+.music[aria-pressed=true]{background:#1f8a4c;box-shadow:0 5px 0 #0f5a30}
+.note{position:fixed;z-index:39;pointer-events:none;font:700 30px Fredoka,serif;color:#c8102e;animation:notefly 3s ease-out forwards}
+@keyframes notefly{to{transform:translate(var(--dx),-260px) rotate(25deg);opacity:0}}
+.unlit .flame{display:none}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
 @media(max-width:760px){
 .hero .wrap{grid-template-columns:1fr;text-align:center}
@@ -190,8 +205,8 @@ footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
 <path d="M44 128 Q30 76 76 62 Q92 22 128 30 Q170 20 186 62 Q222 80 196 128 Q120 144 44 128Z" fill="#c07a33" stroke="#1d1846" stroke-width="6" stroke-linejoin="round"/>
 <path d="M66 92 Q76 66 104 60" stroke="#e8b273" stroke-width="9" fill="none" stroke-linecap="round"/>
 <circle cx="150" cy="58" r="8" fill="#4b3bb5"/><circle cx="176" cy="88" r="8" fill="#4b3bb5"/><circle cx="84" cy="110" r="7" fill="#4b3bb5"/>
-<path d="M98 40 L120 0 L142 40Z" fill="#ffcf33" stroke="#1d1846" stroke-width="5" stroke-linejoin="round"/>
-<circle cx="120" cy="2" r="8" fill="#5fd3a6" stroke="#1d1846" stroke-width="4"/>
+<path d="M86 44 Q96 4 140 2 Q170 6 176 34 L150 40 Q146 22 132 20 Q120 34 124 44Z" fill="#d7263d" stroke="#1d1846" stroke-width="5" stroke-linejoin="round"/><rect x="80" y="34" width="80" height="18" rx="9" fill="#fff" stroke="#1d1846" stroke-width="4"/>
+<circle cx="176" cy="38" r="10" fill="#fff" stroke="#1d1846" stroke-width="4"/>
 <circle cx="102" cy="160" r="9" fill="#1d1846"/><circle cx="140" cy="160" r="9" fill="#1d1846"/>
 <circle cx="105" cy="157" r="3" fill="#fff"/><circle cx="143" cy="157" r="3" fill="#fff"/>
 <circle cx="88" cy="178" r="8" fill="#ff9dbf"/><circle cx="154" cy="178" r="8" fill="#ff9dbf"/>
@@ -217,6 +232,9 @@ footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
 <g fill="#fff"><path d="M101 172 l11 -32 l11 32 q-11 -6 -22 0z"/><path d="M971 168 l11 -32 l11 32 q-11 -6 -22 0z"/></g>
 </svg>
 <canvas id="snow"></canvas>
+<div class="lights" id="lights" aria-hidden="true"></div>
+<button class="popper l" type="button" id="popL" aria-label="Party popper, tap to pop"><svg viewBox="0 0 100 100"><path d="M20 92 L46 30 L72 56Z" fill="#ffcf33" stroke="#1d1846" stroke-width="5" stroke-linejoin="round"/><path d="M30 68 L56 44 M26 80 L62 50" stroke="#ff4f8b" stroke-width="6"/><ellipse cx="59" cy="43" rx="18" ry="8" transform="rotate(45 59 43)" fill="#7b5cff" stroke="#1d1846" stroke-width="4"/></svg></button>
+<button class="popper r" type="button" id="popR" aria-label="Party popper, tap to pop"><svg viewBox="0 0 100 100"><path d="M20 92 L46 30 L72 56Z" fill="#5fd3a6" stroke="#1d1846" stroke-width="5" stroke-linejoin="round"/><path d="M30 68 L56 44 M26 80 L62 50" stroke="#ff4f8b" stroke-width="6"/><ellipse cx="59" cy="43" rx="18" ry="8" transform="rotate(45 59 43)" fill="#ffcf33" stroke="#1d1846" stroke-width="4"/></svg></button>
 </header>
 
 <section class="band cardband" id="card">
@@ -277,11 +295,11 @@ footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
 <div class="wrap two">
 <div>
 <h2>Make a wish for Muffin!</h2>
-<p style="font-size:19px">Tap the cake to blow out the candles. Every guest gets one wish for Krishiv.</p>
-<div class="row"><button class="btn" id="relight" type="button">Light the candles again</button></div>
+<p style="font-size:19px">Press the button to light the candles, then tap the cake to blow them out and make a wish for Krishiv.</p>
+<div class="row"><button class="btn" id="relight" type="button">Light the candles</button></div>
 <p id="wishes" style="margin-top:14px;font-weight:800"></p>
 </div>
-<svg class="cake" id="cakeSvg" viewBox="0 0 300 260" role="button" tabindex="0" aria-label="Birthday cake, tap to blow out the candles">
+<svg class="cake unlit" id="cakeSvg" viewBox="0 0 300 260" role="button" tabindex="0" aria-label="Birthday cake, tap to blow out the candles">
 <ellipse cx="150" cy="242" rx="130" ry="14" fill="#1d184655"/>
 <rect x="30" y="226" width="240" height="12" rx="6" fill="#fff"/>
 <rect x="50" y="150" width="200" height="80" rx="16" fill="#ffcf33" stroke="#1d1846" stroke-width="5"/>
@@ -358,6 +376,7 @@ footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
 <div class="row" style="justify-content:center;margin-top:8px"><a class="btn pink" id="shareWa" target="_blank" rel="noopener">Share the invite on WhatsApp</a><button class="btn white" type="button" id="copyLink">Copy link</button><a class="btn" href="#top">Back to the top</a></div>
 <p id="linkMsg" style="margin:12px 0 0;font-weight:800">krishiv.live</p>
 </footer>
+<button class="btn music" type="button" id="music" aria-pressed="false">Play Christmas carol</button>
 <canvas id="confetti"></canvas>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -423,7 +442,7 @@ requestAnimationFrame(snow);
 
 /* confetti */
 const cc=$('confetti'),cx=cc.getContext('2d');let bits=[],running=false;
-const burst=(n=140)=>{cc.width=innerWidth;cc.height=innerHeight;if(reduce)return;for(let i=0;i<n;i++)bits.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:6+Math.random()*7,c:cols[i%5],r:Math.random()*6,t:0});if(!running){running=true;requestAnimationFrame(fly)}};
+const burst=(n=140,ox,oy,dir=0)=>{if(!running){cc.width=innerWidth;cc.height=innerHeight}if(reduce)return;for(let i=0;i<n;i++)bits.push({x:ox??innerWidth/2,y:oy??innerHeight*.45,vx:dir?dir*(3+Math.random()*10):(Math.random()-.5)*14,vy:-Math.random()*14-(dir?8:4),s:6+Math.random()*7,c:cols[i%5],r:Math.random()*6,t:0});if(!running){running=true;requestAnimationFrame(fly)}};
 const fly=()=>{cx.clearRect(0,0,cc.width,cc.height);bits=bits.filter(b=>b.y<cc.height+20&&b.t<240);for(const b of bits){b.t++;b.vy+=.32;b.vx*=.99;b.x+=b.vx;b.y+=b.vy;b.r+=.15;cx.save();cx.translate(b.x,b.y);cx.rotate(b.r);cx.fillStyle=b.c;cx.fillRect(-b.s/2,-b.s/4,b.s,b.s/2);cx.restore()}if(bits.length)requestAnimationFrame(fly);else{running=false;cx.clearRect(0,0,cc.width,cc.height)}};
 
 /* cake */
@@ -433,9 +452,9 @@ cg.innerHTML=Array.from({length:nC},(_,i)=>{const x=150+(i-(nC-1)/2)*Math.min(30
 let wishes=0;try{wishes=+localStorage.getItem('muffinWishes')||0}catch(e){}
 const showW=()=>$('wishes').textContent=wishes?'You have made '+wishes+(wishes>1?' wishes':' wish')+' for Muffin!':'';
 showW();
-const blow=()=>{if(cake.classList.contains('out'))return;cake.classList.add('out');wishes++;try{localStorage.setItem('muffinWishes',wishes)}catch(e){}showW();burst()};
+const blow=()=>{if(cake.classList.contains('out')||cake.classList.contains('unlit')){if(cake.classList.contains('unlit'))$('wishes').textContent='Press "Light the candles" first!';return}cake.classList.add('out');wishes++;try{localStorage.setItem('muffinWishes',wishes)}catch(e){}showW();burst()};
 cake.addEventListener('click',blow);cake.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();blow()}});
-$('relight').addEventListener('click',()=>cake.classList.remove('out'));
+$('relight').addEventListener('click',()=>{cake.classList.remove('out','unlit');$('relight').textContent='Light the candles again';showW();cake.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})});
 
 /* game */
 const box=$('gameBox');let score=0,left=30,items=[],playing=false,timer,spawnT,last=0,best=0;
@@ -471,6 +490,32 @@ $('rsvpForm').addEventListener('submit',e=>{e.preventDefault();const name=$('rNa
 const inviteText='You are invited to Krishiv (Muffin)\'s birthday party!\nWednesday 30 December 2026, '+(P.timeText||'')+'\n'+[P.venue,P.address].filter(Boolean).join(', ')+'\nMap: https://www.google.com/maps/search/?api=1&query='+q+'\nAll details: '+P.site;
 const waInvite='https://wa.me/?text='+encodeURIComponent(inviteText);
 const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Muffin\'s Birthday Party')+'&dates=20261230T'+(P.start||'18:00').replace(':','')+'00Z/20261230T220000Z&location='+encodeURIComponent([P.venue,P.address].filter(Boolean).join(', '))+'&details='+encodeURIComponent('Krishiv\'s birthday party. Details: '+P.site);
+
+/* christmas lights */
+{const lc=['#ff4f8b','#ffcf33','#5fd3a6','#3fb2ff','#fff'];let s='<svg viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0 6 Q30 30 60 6 '+Array.from({length:19},(_,i)=>'T'+(120+i*60)+' 6').join(' ')+'" fill="none" stroke="#1d1846" stroke-width="2"/>';
+for(let i=0;i<40;i++){const x=15+i*30;s+='<ellipse class="bulb" cx="'+x+'" cy="'+(i%2?22:24)+'" rx="5" ry="8" fill="'+lc[i%5]+'" style="animation-delay:'+(i%4)*.4+'s"/>'}
+$('lights').innerHTML=s+'</svg>'}
+
+/* party poppers */
+const pop=el=>{const r=el.getBoundingClientRect();burst(90,r.left+r.width*(el.id==='popL'?.6:.4),r.top+r.height*.3,el.id==='popL'?1:-1)};
+['popL','popR'].forEach(id=>$(id).addEventListener('click',()=>pop($(id))));
+setTimeout(()=>{pop($('popL'));pop($('popR'))},900);
+let popN=0;const popT=setInterval(()=>{if(++popN>3){clearInterval(popT);return}const t=$('top').getBoundingClientRect();if(t.bottom>0){pop($('popL'));pop($('popR'))}},12000);
+
+/* christmas carol: Jingle Bells (traditional), played with Web Audio */
+let actx=null,carolOn=false,carolT=null,noteT=null;
+const F={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,G3:196};
+const tune='E4 1,E4 1,E4 2,E4 1,E4 1,E4 2,E4 1,G4 1,C4 1.5,D4 .5,E4 4,F4 1,F4 1,F4 1.5,F4 .5,F4 1,E4 1,E4 1,E4 .5,E4 .5,E4 1,D4 1,D4 1,E4 1,D4 2,G4 2,E4 1,E4 1,E4 2,E4 1,E4 1,E4 2,E4 1,G4 1,C4 1.5,D4 .5,E4 4,F4 1,F4 1,F4 1.5,F4 .5,F4 1,E4 1,E4 1,E4 .5,E4 .5,G4 1,G4 1,F4 1,D4 1,C4 4'.split(',').map(x=>x.split(' '));
+const beat=.28;
+const bell=(f,t,d)=>{for(const [m,v] of [[1,.22],[2,.08],[3,.04]]){const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+Math.max(.35,d*1.6));o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d*1.8+.1)}};
+const jingle=t=>{const n=actx.sampleRate*.08,b=actx.createBuffer(1,n,actx.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n);const s=actx.createBufferSource(),hp=actx.createBiquadFilter(),g=actx.createGain();hp.type='highpass';hp.frequency.value=6000;g.gain.value=.12;s.buffer=b;s.connect(hp).connect(g).connect(actx.destination);s.start(t)};
+const playTune=()=>{let t=actx.currentTime+.1,total=0;for(const [n,d] of tune){const dur=+d*beat;bell(F[n],t,dur);t+=dur;total+=dur}for(let b=0;b<total/beat;b+=1)jingle(actx.currentTime+.1+b*beat);carolT=setTimeout(()=>{if(carolOn)playTune()},total*1000+600)};
+const flyNote=()=>{const b=$('music').getBoundingClientRect(),n=document.createElement('span');n.className='note';n.textContent=['\u266A','\u266B','\u2669'][Math.floor(Math.random()*3)];n.style.left=b.left+20+Math.random()*b.width*.6+'px';n.style.top=b.top-10+'px';n.style.setProperty('--dx',(Math.random()*120-40)+'px');n.style.color=['#c8102e','#1f8a4c','#ffcf33'][Math.floor(Math.random()*3)];document.body.appendChild(n);setTimeout(()=>n.remove(),3000)};
+$('music').addEventListener('click',()=>{try{
+  if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
+  if(carolOn){carolOn=false;clearTimeout(carolT);clearInterval(noteT);actx.suspend();$('music').textContent='Play Christmas carol';$('music').setAttribute('aria-pressed','false');return}
+  actx.resume();carolOn=true;playTune();if(!reduce)noteT=setInterval(flyNote,450);$('music').textContent='Pause carol';$('music').setAttribute('aria-pressed','true')
+}catch(e){$('music').textContent='Sound not available'}});
 
 /* share */
 const shareText='You are invited to Krishiv (Muffin)\'s birthday party on Wednesday 30 December 2026! All the details and RSVP: '+P.site;

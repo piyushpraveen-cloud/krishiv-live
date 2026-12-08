@@ -461,7 +461,8 @@ $('rsvpForm').addEventListener('submit',e=>{e.preventDefault();const name=$('rNa
   const data={_subject:'RSVP for Muffin\'s party: '+name+' ('+go+')',_template:'table',Name:name,Reply:go,Adults:no?0:$('rAdults').value,Children:no?0:$('rKids').value,Note:note||'-'};
   if(!P.rsvpTo){$('rErr').textContent='Replies open very soon. Please try again a little later.';return}
   $('rErr').textContent='';$('rSend').disabled=true;$('rSend').textContent='Sending...';
-  fetch(P.rsvpTo,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(()=>{
+  const ac=new AbortController();setTimeout(()=>ac.abort(),15000);
+  fetch(P.rsvpTo,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(()=>{
     $('rsvpBox').innerHTML='<div class="done"><h3 style="font-size:30px">'+(no?'Thank you for letting us know, ':'Thank you so much, ')+esc(name)+'!</h3><p style="margin-top:10px">'+(no?'You will be missed. Krishiv\'s family has received your reply and sends their love.':'Your reply has reached Krishiv\'s family. We are so happy you can celebrate with us, and Muffin can\'t wait to see you!')+'</p>'+(no?'':'<div class="row" style="margin-top:14px"><a class="btn pink" target="_blank" rel="noopener" href="'+esc(waInvite)+'">Save the invite to my WhatsApp</a><a class="btn white" target="_blank" rel="noopener" href="'+esc(gcal)+'">Add to Google Calendar</a></div><p style="margin:10px 0 0;font-size:15px;font-weight:700">Tip: in WhatsApp, choose yourself (Message yourself) to keep the invite handy.</p>')+'</div>';
     if(!no)burst(180)}).catch(()=>{$('rSend').disabled=false;$('rSend').textContent='Send my reply';$('rErr').textContent='Sorry, that didn\'t go through. Please check your internet and try again.'})});
 

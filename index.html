@@ -371,7 +371,7 @@ const P={
   end:null,                 // e.g. "17:00"
   venue:"Kimaya Banquet Hall",
   address:"10 Greendykes Rd, Broxburn EH52 5AG",
-  rsvpTo:"",                // form endpoint that emails RSVPs to the family
+  rsvpTo:"https://formsubmit.co/ajax/piyushpraveen1@gmail.com", // emails RSVPs to the family (FormSubmit)
   host:"Piyush & family",
   whatsapp:"",              // e.g. "447700900123" (no + or spaces)
   photos:"",                // shared album link, e.g. Google Photos
@@ -462,8 +462,13 @@ $('rsvpForm').addEventListener('submit',e=>{e.preventDefault();const name=$('rNa
   if(!P.rsvpTo){$('rErr').textContent='Replies open very soon. Please try again a little later.';return}
   $('rErr').textContent='';$('rSend').disabled=true;$('rSend').textContent='Sending...';
   fetch(P.rsvpTo,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(()=>{
-    $('rsvpBox').innerHTML='<div class="done"><h3 style="font-size:30px">'+(no?'Thank you for letting us know, ':'Thank you so much, ')+esc(name)+'!</h3><p style="margin-top:10px">'+(no?'You will be missed. Krishiv\'s family has received your reply and sends their love.':'Your reply has reached Krishiv\'s family. We are so happy you can celebrate with us, and Muffin can\'t wait to see you!')+'</p></div>';
+    $('rsvpBox').innerHTML='<div class="done"><h3 style="font-size:30px">'+(no?'Thank you for letting us know, ':'Thank you so much, ')+esc(name)+'!</h3><p style="margin-top:10px">'+(no?'You will be missed. Krishiv\'s family has received your reply and sends their love.':'Your reply has reached Krishiv\'s family. We are so happy you can celebrate with us, and Muffin can\'t wait to see you!')+'</p>'+(no?'':'<div class="row" style="margin-top:14px"><a class="btn pink" target="_blank" rel="noopener" href="'+esc(waInvite)+'">Save the invite to my WhatsApp</a><a class="btn white" target="_blank" rel="noopener" href="'+esc(gcal)+'">Add to Google Calendar</a></div><p style="margin:10px 0 0;font-size:15px;font-weight:700">Tip: in WhatsApp, choose yourself (Message yourself) to keep the invite handy.</p>')+'</div>';
     if(!no)burst(180)}).catch(()=>{$('rSend').disabled=false;$('rSend').textContent='Send my reply';$('rErr').textContent='Sorry, that didn\'t go through. Please check your internet and try again.'})});
+
+/* invite for guests */
+const inviteText='You are invited to Krishiv (Muffin)\'s birthday party!\nWednesday 30 December 2026, '+(P.timeText||'')+'\n'+[P.venue,P.address].filter(Boolean).join(', ')+'\nMap: https://www.google.com/maps/search/?api=1&query='+q+'\nAll details: '+P.site;
+const waInvite='https://wa.me/?text='+encodeURIComponent(inviteText);
+const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Muffin\'s Birthday Party')+'&dates=20261230T'+(P.start||'18:00').replace(':','')+'00Z/20261230T220000Z&location='+encodeURIComponent([P.venue,P.address].filter(Boolean).join(', '))+'&details='+encodeURIComponent('Krishiv\'s birthday party. Details: '+P.site);
 
 /* share */
 const shareText='You are invited to Krishiv (Muffin)\'s birthday party on Wednesday 30 December 2026! All the details and RSVP: '+P.site;

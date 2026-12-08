@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muffin's Birthday Party</title>
-<meta name="claude:search" content="A bright, animated children's birthday party invitation website with a live countdown, an invitation card, the party date and day, a venue map with a Google Maps button, a personal message, a tap-the-candles cake, a catch-the-muffins game, an RSVP form that sends a WhatsApp message, and a QR code for sharing party photos. Snowy castle skyline, floating balloons and confetti, like an illustrated party poster.">
+<meta name="claude:search" content="A bright, animated children's birthday party invitation website with a live countdown, an invitation card, the party date and day, a venue map with a Google Maps button, a personal message, a tap-the-candles cake, a catch-the-muffins game, an RSVP form that emails the hosts, and a QR code for sharing party photos. Snowy castle skyline, floating balloons and confetti, like an illustrated party poster.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -313,26 +313,26 @@ footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
 <section class="band rsvpband" id="rsvp">
 <div class="wrap two" style="align-items:start">
 <div>
-<h2>Will you come to the party?</h2>
-<p style="font-size:19px">Fill this in and tap send. It opens WhatsApp with your answer ready to go to Krishiv's family.</p>
-<p style="font-weight:800">Please reply by <span id="rsvpBy">Sunday 20 December</span>.</p>
+<h2>We would be honoured by your presence</h2>
+<p style="font-size:19px">Muffin's day will be truly special with you there to share it. Kindly let us know if you can join us, and we will save a place for you and your family.</p>
+<p style="font-weight:800">Kindly reply by <span id="rsvpBy">Sunday 20 December</span>.</p>
 </div>
 <div id="rsvpBox">
 <form id="rsvpForm" novalidate>
 <label for="rName">Your name<input id="rName" name="name" autocomplete="name" required placeholder="e.g. The Sharma family"></label>
-<div><div style="font-weight:800;margin-bottom:6px">Can you come?</div>
+<div><div style="font-weight:800;margin-bottom:6px">Will you be able to join us?</div>
 <div class="choice">
-<label><input type="radio" name="go" value="Yes, we'll be there!" checked><span>Yes!</span></label>
-<label><input type="radio" name="go" value="Maybe"><span>Maybe</span></label>
-<label><input type="radio" name="go" value="Sorry, we can't make it"><span>Sorry, can't</span></label>
+<label><input type="radio" name="go" value="Delighted to attend" checked><span>Delighted to attend</span></label>
+<label><input type="radio" name="go" value="Hoping to make it"><span>Hoping to make it</span></label>
+<label><input type="radio" name="go" value="Regretfully unable to attend"><span>Sadly can't make it</span></label>
 </div></div>
 <div class="nums">
 <label for="rAdults">Adults<select id="rAdults"></select></label>
 <label for="rKids">Children<select id="rKids"></select></label>
 </div>
-<label for="rNote">A wish for Muffin or a note (optional)<textarea id="rNote" rows="3" placeholder="Allergies, a birthday wish..."></textarea></label>
+<label for="rNote">A blessing for Muffin or a note for us (optional)<textarea id="rNote" rows="3" placeholder="Allergies, a birthday wish..."></textarea></label>
 <p id="rErr" style="margin:0;color:#b0003a;font-weight:800" role="alert"></p>
-<button class="btn pink" type="submit">Send RSVP on WhatsApp</button>
+<button class="btn pink" type="submit" id="rSend">Send my reply</button>
 </form>
 </div>
 </div>
@@ -354,7 +354,7 @@ footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
 
 <footer class="band">
 <p class="disp">See you there!</p>
-<p>Krishiv's (Muffin's) birthday · Wednesday 30 December 2026 · Edinburgh</p>
+<p>Krishiv's (Muffin's) birthday · Wednesday 30 December 2026 · 6 PM onwards · Kimaya Banquet Hall, Broxburn</p>
 <div class="row" style="justify-content:center;margin-top:8px"><a class="btn pink" id="shareWa" target="_blank" rel="noopener">Share the invite on WhatsApp</a><button class="btn white" type="button" id="copyLink">Copy link</button><a class="btn" href="#top">Back to the top</a></div>
 <p id="linkMsg" style="margin:12px 0 0;font-weight:800">krishiv.live</p>
 </footer>
@@ -366,10 +366,12 @@ footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
 /* ===== Party details: edit these ===== */
 const P={
   age:null,                 // e.g. 3  -> "3rd Birthday"
-  start:null,               // e.g. "14:00" (Edinburgh time)
+  start:"18:00",            // Edinburgh time
+  timeText:"6 PM onwards",
   end:null,                 // e.g. "17:00"
-  venue:null,               // e.g. "Party venue name"
-  address:null,             // e.g. "Street, Edinburgh EH1 1AA"
+  venue:"Kimaya Banquet Hall",
+  address:"10 Greendykes Rd, Broxburn EH52 5AG",
+  rsvpTo:"",                // form endpoint that emails RSVPs to the family
   host:"Piyush & family",
   whatsapp:"",              // e.g. "447700900123" (no + or spaces)
   photos:"",                // shared album link, e.g. Google Photos
@@ -389,7 +391,7 @@ if(guest&&!sections.includes(guest)&&/^[\p{L} ]{1,30}$/u.test(guest)){$('dear').
 
 /* details */
 $('ageTxt').textContent=P.age?ord(P.age)+' Birthday':'Birthday';
-$('timeTxt').innerHTML=P.start?esc(P.start+(P.end?' to '+P.end:'')):tbc('to be confirmed');
+$('timeTxt').innerHTML=P.timeText?esc(P.timeText):tbc('to be confirmed');
 $('venueTxt').innerHTML=P.venue?esc(P.venue):tbc('to be confirmed');
 $('venueName').innerHTML=P.venue?esc(P.venue):tbc('Venue to be confirmed');
 $('venueAddr').innerHTML=P.address?esc(P.address):'Edinburgh';
@@ -453,15 +455,15 @@ $('play').addEventListener('click',()=>{score=0;left=30;last=0;$('score').textCo
 const opts=n=>Array.from({length:n},(_,i)=>'<option>'+i+'</option>').join('');
 $('rAdults').innerHTML=opts(9);$('rKids').innerHTML=opts(9);$('rAdults').value='2';$('rKids').value='1';
 $('rsvpForm').addEventListener('submit',e=>{e.preventDefault();const name=$('rName').value.trim();
-  if(!name){$('rErr').textContent='Please add your name so we know who is coming.';$('rName').focus();return}
-  const go=document.querySelector('input[name=go]:checked').value;
-  const lines=['RSVP for Krishiv (Muffin)\'s birthday, Wed 30 Dec 2026','From: '+name,'Answer: '+go];
-  if(!go.startsWith('Sorry'))lines.push('Adults: '+$('rAdults').value+', Children: '+$('rKids').value);
-  const note=$('rNote').value.trim();if(note)lines.push('Note: '+note);
-  const text=lines.join('\n');const wa='https://wa.me/'+P.whatsapp+'?text='+encodeURIComponent(text);
-  $('rsvpBox').innerHTML='<div class="done"><h3 style="font-size:30px">'+(go.startsWith('Sorry')?'We will miss you, ':'Yay! Thank you, ')+esc(name)+'!</h3><p style="margin-top:10px">Your answer is ready. Tap the button to send it on WhatsApp.</p><pre>'+esc(text)+'</pre><div class="row"><a class="btn pink" target="_blank" rel="noopener" href="'+esc(wa)+'">Send on WhatsApp</a><button class="btn white" type="button" id="copyR">Copy text</button></div><p id="copied" style="margin:10px 0 0;font-weight:800"></p></div>';
-  $('copyR').addEventListener('click',()=>{navigator.clipboard.writeText(text).then(()=>$('copied').textContent='Copied! Paste it into a message to us.',()=>$('copied').textContent='Could not copy, please select the text above.')});
-  if(!go.startsWith('Sorry'))burst(180)});
+  if(!name){$('rErr').textContent='Please add your name so we know who is joining us.';$('rName').focus();return}
+  const go=document.querySelector('input[name=go]:checked').value,no=go.startsWith('Regret');
+  const note=$('rNote').value.trim();
+  const data={_subject:'RSVP for Muffin\'s party: '+name+' ('+go+')',_template:'table',Name:name,Reply:go,Adults:no?0:$('rAdults').value,Children:no?0:$('rKids').value,Note:note||'-'};
+  if(!P.rsvpTo){$('rErr').textContent='Replies open very soon. Please try again a little later.';return}
+  $('rErr').textContent='';$('rSend').disabled=true;$('rSend').textContent='Sending...';
+  fetch(P.rsvpTo,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(()=>{
+    $('rsvpBox').innerHTML='<div class="done"><h3 style="font-size:30px">'+(no?'Thank you for letting us know, ':'Thank you so much, ')+esc(name)+'!</h3><p style="margin-top:10px">'+(no?'You will be missed. Krishiv\'s family has received your reply and sends their love.':'Your reply has reached Krishiv\'s family. We are so happy you can celebrate with us, and Muffin can\'t wait to see you!')+'</p></div>';
+    if(!no)burst(180)}).catch(()=>{$('rSend').disabled=false;$('rSend').textContent='Send my reply';$('rErr').textContent='Sorry, that didn\'t go through. Please check your internet and try again.'})});
 
 /* share */
 const shareText='You are invited to Krishiv (Muffin)\'s birthday party on Wednesday 30 December 2026! All the details and RSVP: '+P.site;

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muffin's Birthday Party</title>
+<meta name="claude:search" content="A bright, animated children's birthday party invitation website with a live countdown, an invitation card, the party date and day, a venue map with a Google Maps button, a personal message, a tap-the-candles cake, a catch-the-muffins game, an RSVP form that sends a WhatsApp message, and a QR code for sharing party photos. Snowy castle skyline, floating balloons and confetti, like an illustrated party poster.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a child's party, joyful and loud, but tidy
+   IDEA an illustrated party poster over a snowy Edinburgh castle skyline, hosted by a muffin mascot
+   PICTURE winter sky with castle on its rock, falling snow, floating balloons, Muffin the mascot waving
+   COLOUR sky blue field, berry pink accent, sunshine yellow support, deep ink; one palette in both themes
+   TYPE Fredoka display + Nunito text
+   LAYOUT hero poster with name and countdown, then bands: card, map, message, cake, game, RSVP, photos */
+:root{color-scheme:light;--sky:#3fb2ff;--sky2:#a9e2ff;--pink:#ff4f8b;--sun:#ffcf33;--ink:#1d1846;--paper:#fffaf0;--mint:#5fd3a6;--grape:#7b5cff;--bg:#fffaf0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Fredoka,Nunito,system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(32px,5vw,48px);text-wrap:balance;margin-bottom:12px}
+p{margin:0 0 12px}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:3px solid var(--ink);background:var(--sun);color:var(--ink);font:700 17px Fredoka,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
+.btn.pink{background:var(--pink);color:#fff}
+.btn.white{background:#fff}
+.tbc{display:inline-block;background:#ffe3ee;color:#a3124a;border:2px dashed #ff8fb5;border-radius:10px;padding:0 8px;font-weight:800}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
+nav .in{max-width:1240px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,12px);scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font:600 15px Fredoka,sans-serif;padding:8px 14px;border-radius:999px}
+nav a:hover{background:#ffffff22}
+nav a.logo{background:var(--pink)}
+/* hero */
+.hero{position:relative;background:linear-gradient(#2e8fe6,var(--sky) 45%,var(--sky2));color:#fff;overflow:hidden;padding-bottom:0}
+.hero .wrap{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:center;padding-bottom:clamp(150px,20vw,230px)}
+.hello{font:700 clamp(18px,2.4vw,24px) Fredoka,sans-serif;background:var(--pink);display:inline-block;padding:6px 16px;border-radius:999px;transform:rotate(-3deg);margin-bottom:14px;box-shadow:0 4px 0 #b3245a}
+.hero h1{font-size:clamp(52px,10vw,112px);text-shadow:0 6px 0 #1d184655}
+.hero h1 span{display:block;color:var(--sun);font-size:.55em}
+.when{font:600 clamp(20px,3vw,28px) Fredoka,sans-serif;margin:16px 0 20px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:520px}
+.cd div{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:20px;padding:10px 4px 8px;text-align:center;box-shadow:0 6px 0 var(--ink)}
+.cd b{display:block;font:700 clamp(30px,5vw,48px)/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums;color:var(--pink)}
+.cd small{font-size:14px;font-weight:800}
+.cdnote{margin-top:14px;font-weight:800}
+.mascot{width:100%;max-width:400px;justify-self:center;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(2deg)}}
+.sky{position:absolute;inset:0;z-index:1;pointer-events:none}
+.balloon{position:absolute;bottom:-160px;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-130vh) rotate(8deg)}}
+.skyline{position:absolute;left:0;right:0;bottom:-1px;z-index:2;width:100%;height:clamp(150px,22vw,250px)}
+#snow{position:absolute;inset:0;z-index:4;pointer-events:none;width:100%;height:100%}
+/* card */
+.cardband{background:var(--sun)}
+.inv{max-width:760px;margin:0 auto;background:var(--paper);border:4px solid var(--ink);border-radius:28px;padding:clamp(22px,4vw,44px);box-shadow:0 12px 0 var(--ink);position:relative;text-align:center;transform:rotate(-1deg)}
+.inv:before,.inv:after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;background:radial-gradient(var(--pink) 30%,transparent 31%) 0 0/18px 18px;top:-20px;left:-20px;opacity:.9}
+.inv:after{top:auto;left:auto;bottom:-20px;right:-20px;background:radial-gradient(var(--grape) 30%,transparent 31%) 0 0/18px 18px}
+.inv .to{font:600 22px Fredoka,sans-serif;color:var(--grape)}
+.inv h3{font-size:clamp(34px,6vw,58px);margin:8px 0;color:var(--pink)}
+.inv .sub{font-size:19px;font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:22px 0;text-align:start}
+.fact{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:12px 14px}
+.fact small{display:block;font-weight:800;color:var(--grape)}
+.fact b{font:600 20px/1.2 Fredoka,sans-serif}
+.from{font:600 20px Fredoka,sans-serif}
+/* map */
+.mapband{background:var(--mint)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center}
+.mapbox{position:relative;border:4px solid var(--ink);border-radius:26px;overflow:hidden;background:#e9f7ef;box-shadow:0 10px 0 var(--ink);aspect-ratio:4/3}
+.mapbox svg{display:block;width:100%;height:100%}
+.pin{animation:drop 1.6s ease-in-out infinite;transform-origin:center bottom;transform-box:fill-box}
+@keyframes drop{50%{transform:translateY(-12px)}}
+.addr{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:18px;margin:14px 0 18px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+/* message */
+.msgband{background:var(--paper)}
+.msg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;max-width:900px;margin:0 auto}
+.bubble{background:#fff;border:4px solid var(--ink);border-radius:28px;padding:clamp(20px,3vw,34px);position:relative;font-size:19px;box-shadow:0 8px 0 var(--ink)}
+.bubble:before{content:"";position:absolute;left:-22px;top:40%;border:12px solid transparent;border-right:20px solid var(--ink)}
+.sig{font:600 20px Fredoka,sans-serif;color:var(--pink);margin:0}
+.draft{font-size:14px;font-weight:800;color:#8a5a00;margin-top:10px}
+/* cake */
+.cakeband{background:var(--grape);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.cake{width:100%;max-width:420px;justify-self:center;cursor:pointer}
+.flame{transform-box:fill-box;transform-origin:center bottom;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scaleY(1.2) skewX(6deg)}}
+.out .flame{display:none}
+.smoke{opacity:0}
+.out .smoke{animation:puff 1.4s ease-out forwards}
+@keyframes puff{0%{opacity:.8}100%{opacity:0;transform:translateY(-30px)}}
+/* game */
+.gameband{background:var(--sky);color:#fff}
+.game{position:relative;height:min(440px,70vh);border:4px solid var(--ink);border-radius:26px;background:linear-gradient(#bfe9ff,#fff6d6);overflow:hidden;box-shadow:0 10px 0 var(--ink);touch-action:manipulation;user-select:none}
+.hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;z-index:3;color:var(--ink);font:700 20px Fredoka,sans-serif}
+.hud span{background:#fff;border:3px solid var(--ink);border-radius:999px;padding:2px 14px;white-space:nowrap}
+.item{position:absolute;width:64px;height:64px;padding:0;border:0;background:none;cursor:pointer;z-index:2}
+.item svg{width:100%;height:100%;pointer-events:none}
+.pop{position:absolute;z-index:3;font:700 24px Fredoka,sans-serif;color:var(--pink);pointer-events:none;animation:up .7s ease-out forwards}
+@keyframes up{to{transform:translateY(-40px);opacity:0}}
+.overlay{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;color:var(--ink);background:#ffffffcc;padding:20px}
+.overlay h3{font-size:clamp(28px,4vw,40px)}
+/* rsvp */
+.rsvpband{background:var(--pink);color:#fff}
+form{background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:26px;padding:clamp(18px,3vw,30px);box-shadow:0 10px 0 var(--ink);display:grid;gap:14px}
+label{font-weight:800;display:grid;gap:6px}
+input,select,textarea{font:16px Nunito,sans-serif;padding:12px 14px;border:3px solid var(--ink);border-radius:14px;background:#fffdf7;color:var(--ink);width:100%}
+.choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.choice input{position:absolute;opacity:0;width:1px}
+.choice span{display:grid;place-items:center;min-height:52px;border:3px solid var(--ink);border-radius:14px;font:600 17px Fredoka,sans-serif;cursor:pointer;text-align:center;padding:4px}
+.choice input:checked+span{background:var(--sun)}
+.choice input:focus-visible+span{outline:4px solid var(--grape)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.done{background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:26px;padding:24px;box-shadow:0 10px 0 var(--ink)}
+.done pre{white-space:pre-wrap;font:15px/1.5 Nunito,sans-serif;background:#f4f1ff;border-radius:14px;padding:12px;margin:12px 0}
+/* photos */
+.photoband{background:var(--sun)}
+.qrcard{background:#fff;border:4px solid var(--ink);border-radius:26px;padding:22px;box-shadow:0 10px 0 var(--ink);justify-self:center;text-align:center;width:min(100%,320px)}
+#qr{width:220px;height:220px;margin:0 auto;display:grid;place-items:center;position:relative}
+#qr img,#qr canvas{width:100%!important;height:auto!important}
+.soon{position:absolute;inset:0;display:grid;place-items:center;background:#ffffffd9;font:700 18px Fredoka,sans-serif;border-radius:10px;padding:10px}
+footer{background:var(--ink);color:#fff;text-align:center}
+footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
+@media(max-width:760px){
+.hero .wrap{grid-template-columns:1fr;text-align:center}
+.cd{margin:0 auto}
+.mascot{max-width:230px;grid-row:1}
+.mapgrid,.two{grid-template-columns:1fr}
+.msg{grid-template-columns:1fr}
+.msg svg{max-width:150px;margin:0 auto}
+.bubble:before{display:none}
+}
+@media(max-width:420px){.cd{gap:6px}.cd div{border-radius:14px}.choice span{font-size:15px}.nums{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="muf" viewBox="0 0 100 100">
+<path d="M20 50 L30 92 Q50 98 70 92 L80 50Z" fill="#ff4f8b" stroke="#1d1846" stroke-width="4" stroke-linejoin="round"/>
+<path d="M36 52 L41 93 M50 52 L50 95 M64 52 L59 93" stroke="#d8336e" stroke-width="4"/>
+<path d="M14 54 Q10 30 30 24 Q38 8 54 12 Q72 8 80 26 Q94 34 86 54 Q50 62 14 54Z" fill="#b8742f" stroke="#1d1846" stroke-width="4" stroke-linejoin="round"/>
+<path d="M24 40 Q30 28 44 26" stroke="#e0a868" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="56" cy="30" r="5" fill="#4b3bb5"/><circle cx="70" cy="40" r="5" fill="#4b3bb5"/><circle cx="38" cy="44" r="5" fill="#4b3bb5"/>
+</symbol>
+<symbol id="broc" viewBox="0 0 100 100">
+<path d="M44 60 L40 94 L60 94 L56 60Z" fill="#8bcf5a" stroke="#1d1846" stroke-width="4"/>
+<circle cx="32" cy="44" r="18" fill="#2f9e4f" stroke="#1d1846" stroke-width="4"/><circle cx="68" cy="44" r="18" fill="#2f9e4f" stroke="#1d1846" stroke-width="4"/><circle cx="50" cy="30" r="22" fill="#38b25a" stroke="#1d1846" stroke-width="4"/>
+</symbol>
+<symbol id="bal" viewBox="0 0 60 140">
+<path d="M30 78 Q26 100 34 120 Q28 132 30 140" stroke="#ffffffcc" stroke-width="2" fill="none"/>
+<ellipse cx="30" cy="38" rx="27" ry="34"/>
+<path d="M25 72 L35 72 L30 80Z"/>
+<ellipse cx="20" cy="24" rx="6" ry="10" fill="#ffffff66"/>
+</symbol>
+</defs>
+</svg>
+
+<nav><div class="in">
+<a class="logo" href="#top">Muffin's party</a><a href="#card">Invitation</a><a href="#map">Map</a><a href="#message">Message</a><a href="#cake">Cake</a><a href="#game">Game</a><a href="#rsvp">RSVP</a><a href="#photos">Photos</a>
+</div></nav>
+
+<header class="band hero" id="top">
+<div class="sky" id="sky"></div>
+<div class="wrap">
+<div>
+<div class="hello" id="hello">You're invited!</div>
+<h1><span>Muffin's</span>Birthday Party</h1>
+<p class="when">Krishiv's big day · <span id="whenTxt">Wednesday 30 December 2026</span></p>
+<div class="cd" aria-live="polite" id="cd">
+<div><b id="cdD">0</b><small>days</small></div>
+<div><b id="cdH">0</b><small>hours</small></div>
+<div><b id="cdM">0</b><small>mins</small></div>
+<div><b id="cdS">0</b><small>secs</small></div>
+</div>
+<p class="cdnote" id="cdNote">until the party starts!</p>
+</div>
+<svg class="mascot" viewBox="0 0 240 240" aria-label="Muffin the mascot waving">
+<ellipse cx="120" cy="226" rx="70" ry="10" fill="#1d184633"/>
+<path d="M58 120 L76 214 Q120 228 164 214 L182 120Z" fill="#ff4f8b" stroke="#1d1846" stroke-width="6" stroke-linejoin="round"/>
+<path d="M92 124 L102 218 M120 124 L120 222 M148 124 L138 218" stroke="#d8336e" stroke-width="7"/>
+<path d="M44 128 Q30 76 76 62 Q92 22 128 30 Q170 20 186 62 Q222 80 196 128 Q120 144 44 128Z" fill="#c07a33" stroke="#1d1846" stroke-width="6" stroke-linejoin="round"/>
+<path d="M66 92 Q76 66 104 60" stroke="#e8b273" stroke-width="9" fill="none" stroke-linecap="round"/>
+<circle cx="150" cy="58" r="8" fill="#4b3bb5"/><circle cx="176" cy="88" r="8" fill="#4b3bb5"/><circle cx="84" cy="110" r="7" fill="#4b3bb5"/>
+<path d="M98 40 L120 0 L142 40Z" fill="#ffcf33" stroke="#1d1846" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="120" cy="2" r="8" fill="#5fd3a6" stroke="#1d1846" stroke-width="4"/>
+<circle cx="102" cy="160" r="9" fill="#1d1846"/><circle cx="140" cy="160" r="9" fill="#1d1846"/>
+<circle cx="105" cy="157" r="3" fill="#fff"/><circle cx="143" cy="157" r="3" fill="#fff"/>
+<circle cx="88" cy="178" r="8" fill="#ff9dbf"/><circle cx="154" cy="178" r="8" fill="#ff9dbf"/>
+<path d="M106 180 Q121 196 136 180" stroke="#1d1846" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g><path d="M182 160 Q214 140 216 108" stroke="#1d1846" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="216" cy="102" r="12" fill="#fff" stroke="#1d1846" stroke-width="5"/>
+<animateTransform attributeName="transform" type="rotate" values="0 182 160;-14 182 160;0 182 160" dur="1.2s" repeatCount="indefinite"/></g>
+<path d="M58 160 Q30 170 26 196" stroke="#1d1846" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="26" cy="200" r="12" fill="#fff" stroke="#1d1846" stroke-width="5"/>
+</svg>
+</div>
+<svg class="skyline" viewBox="0 0 1200 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 150 Q150 90 300 140 Q420 70 560 130 Q700 60 860 120 Q1000 80 1200 130 V250 H0Z" fill="#d9f1ff"/>
+<path d="M380 250 L420 170 Q470 120 540 128 L600 110 Q690 100 760 140 L820 250Z" fill="#6c7aa6"/>
+<path d="M420 170 Q470 120 540 128 L600 110 Q690 100 760 140" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+<g fill="#4a5584">
+<rect x="500" y="70" width="200" height="60"/><rect x="480" y="50" width="34" height="80"/><rect x="560" y="30" width="40" height="100"/><rect x="650" y="55" width="30" height="75"/><rect x="690" y="78" width="40" height="52"/>
+<path d="M480 50 h34 v-10 h-8 v6 h-6 v-6 h-6 v6 h-6 v-6 h-8z"/><path d="M560 30 h40 l-20 -26z"/>
+</g>
+<path d="M480 50 h34 M560 30 l20 -26 l20 26 M500 70 h200 M650 55 h30 M690 78 h40" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<g fill="#ffe680"><rect x="572" y="60" width="8" height="12" rx="4"/><rect x="520" y="92" width="8" height="12" rx="4"/><rect x="610" y="92" width="8" height="12" rx="4"/><rect x="660" y="92" width="8" height="12" rx="4"/><rect x="706" y="96" width="8" height="12" rx="4"/></g>
+<path d="M578 4 v-26" stroke="#4a5584" stroke-width="3"/><path d="M579 -22 h26 l-6 8 l6 8 h-26z" fill="#ff4f8b"/>
+<path d="M0 200 Q200 160 420 196 Q640 230 860 190 Q1040 160 1200 196 V250 H0Z" fill="#fff"/>
+<g fill="#2f9e6b"><path d="M90 200 l22 -60 l22 60z"/><path d="M140 204 l18 -48 l18 48z"/><path d="M960 196 l22 -60 l22 60z"/><path d="M1010 200 l16 -44 l16 44z"/></g>
+<g fill="#fff"><path d="M101 172 l11 -32 l11 32 q-11 -6 -22 0z"/><path d="M971 168 l11 -32 l11 32 q-11 -6 -22 0z"/></g>
+</svg>
+<canvas id="snow"></canvas>
+</header>
+
+<section class="band cardband" id="card">
+<div class="inv">
+<div class="to" id="dear">Dear friends and family,</div>
+<p class="sub">please join us to celebrate</p>
+<h3>Krishiv's <span id="ageTxt">Birthday</span></h3>
+<p class="sub">(our little Muffin!)</p>
+<div class="facts">
+<div class="fact"><small>Date</small><b>30 December 2026</b></div>
+<div class="fact"><small>Day</small><b>Wednesday</b></div>
+<div class="fact"><small>Time</small><b id="timeTxt"></b></div>
+<div class="fact"><small>Venue</small><b id="venueTxt"></b></div>
+</div>
+<p class="from">With love, <span id="hostTxt"></span></p>
+<div class="row" style="justify-content:center"><a class="btn pink" href="#rsvp">RSVP now</a><a class="btn white" href="#map">See the map</a></div>
+</div>
+</section>
+
+<section class="band mapband" id="map">
+<div class="wrap mapgrid">
+<div class="mapbox">
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-label="Illustrated map with a pin on the party venue">
+<rect width="400" height="300" fill="#e9f7ef"/>
+<path d="M-10 210 Q90 170 160 220 T420 200" stroke="#7cc6f2" stroke-width="22" fill="none"/>
+<g fill="#bfe8c9"><circle cx="70" cy="70" r="48"/><circle cx="330" cy="250" r="42"/><circle cx="320" cy="60" r="30"/></g>
+<g stroke="#fff" stroke-width="14" stroke-linecap="round" fill="none"><path d="M0 120 H400"/><path d="M200 0 V300"/><path d="M40 300 L360 0"/></g>
+<g stroke="#ffd98a" stroke-width="6" stroke-linecap="round" fill="none"><path d="M0 120 H400"/><path d="M200 0 V300"/></g>
+<g fill="#ffffffaa" stroke="#1d184622" stroke-width="2"><rect x="230" y="140" width="60" height="40" rx="6"/><rect x="110" y="140" width="56" height="44" rx="6"/><rect x="250" y="20" width="44" height="70" rx="6"/><rect x="120" y="30" width="50" height="60" rx="6"/></g>
+<ellipse cx="200" cy="128" rx="22" ry="8" fill="#1d184633"/>
+<g class="pin"><path d="M200 128 C180 96 168 86 168 66 a32 32 0 0 1 64 0 c0 20 -12 30 -32 62z" fill="#ff4f8b" stroke="#1d1846" stroke-width="5"/><use href="#muf" x="182" y="46" width="36" height="36"/></g>
+</svg>
+</div>
+<div>
+<h2>How to find the party</h2>
+<div class="addr"><b class="disp" style="font-size:22px" id="venueName"></b><div id="venueAddr"></div></div>
+<div class="row">
+<a class="btn" id="mapLink" target="_blank" rel="noopener">Open in Google Maps</a>
+<a class="btn white" id="dirLink" target="_blank" rel="noopener">Get directions</a>
+</div>
+<p style="margin-top:14px;font-weight:700">Tap a button to open the exact spot in Google Maps on your phone.</p>
+</div>
+</div>
+</section>
+
+<section class="band msgband" id="message">
+<div class="msg">
+<svg viewBox="0 0 100 100" width="170" aria-hidden="true"><use href="#muf"/></svg>
+<div class="bubble">
+<p id="msgTxt">Our little Muffin is growing up so fast! This year has been full of giggles, new words and big adventures, and the best part has been sharing it with all of you. Please come and celebrate with cake, games and lots of fun. Your love means the world to Krishiv and to us.</p>
+<p class="sig">Love, <span id="sigTxt"></span></p>
+<p class="draft" id="draftNote">Draft message, to be replaced with your own words.</p>
+</div>
+</div>
+</section>
+
+<section class="band cakeband" id="cake">
+<div class="wrap two">
+<div>
+<h2>Make a wish for Muffin!</h2>
+<p style="font-size:19px">Tap the cake to blow out the candles. Every guest gets one wish for Krishiv.</p>
+<div class="row"><button class="btn" id="relight" type="button">Light the candles again</button></div>
+<p id="wishes" style="margin-top:14px;font-weight:800"></p>
+</div>
+<svg class="cake" id="cakeSvg" viewBox="0 0 300 260" role="button" tabindex="0" aria-label="Birthday cake, tap to blow out the candles">
+<ellipse cx="150" cy="242" rx="130" ry="14" fill="#1d184655"/>
+<rect x="30" y="226" width="240" height="12" rx="6" fill="#fff"/>
+<rect x="50" y="150" width="200" height="80" rx="16" fill="#ffcf33" stroke="#1d1846" stroke-width="5"/>
+<path d="M50 172 Q75 190 100 172 T150 172 T200 172 T250 172 V160 H50Z" fill="#fff" stroke="#1d1846" stroke-width="4"/>
+<rect x="70" y="96" width="160" height="58" rx="14" fill="#ff4f8b" stroke="#1d1846" stroke-width="5"/>
+<path d="M70 114 Q90 130 110 114 T150 114 T190 114 T230 114 V106 H70Z" fill="#fff" stroke="#1d1846" stroke-width="4"/>
+<g fill="#5fd3a6"><circle cx="90" cy="206" r="6"/><circle cx="130" cy="212" r="6"/><circle cx="170" cy="206" r="6"/><circle cx="210" cy="212" r="6"/></g>
+<g id="candles"></g>
+</svg>
+</div>
+</section>
+
+<section class="band gameband" id="game">
+<div class="wrap">
+<h2>Catch the muffins!</h2>
+<p style="font-size:19px">Tap the muffins before they fall. Watch out for the broccoli! You have 30 seconds.</p>
+<div class="game" id="gameBox">
+<div class="hud"><span>Score <b id="score">0</b></span><span>Time <b id="time">30</b></span><span>Best <b id="best">0</b></span></div>
+<div class="overlay" id="over">
+<svg viewBox="0 0 100 100" width="90" aria-hidden="true"><use href="#muf"/></svg>
+<h3 id="overTitle">Ready to play?</h3>
+<p id="overText" style="margin:0;font-weight:700">Muffins are worth 1 point. Broccoli takes away 2!</p>
+<button class="btn pink" id="play" type="button">Start game</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band rsvpband" id="rsvp">
+<div class="wrap two" style="align-items:start">
+<div>
+<h2>Will you come to the party?</h2>
+<p style="font-size:19px">Fill this in and tap send. It opens WhatsApp with your answer ready to go to Krishiv's family.</p>
+<p style="font-weight:800">Please reply by <span id="rsvpBy">Sunday 20 December</span>.</p>
+</div>
+<div id="rsvpBox">
+<form id="rsvpForm" novalidate>
+<label for="rName">Your name<input id="rName" name="name" autocomplete="name" required placeholder="e.g. The Sharma family"></label>
+<div><div style="font-weight:800;margin-bottom:6px">Can you come?</div>
+<div class="choice">
+<label><input type="radio" name="go" value="Yes, we'll be there!" checked><span>Yes!</span></label>
+<label><input type="radio" name="go" value="Maybe"><span>Maybe</span></label>
+<label><input type="radio" name="go" value="Sorry, we can't make it"><span>Sorry, can't</span></label>
+</div></div>
+<div class="nums">
+<label for="rAdults">Adults<select id="rAdults"></select></label>
+<label for="rKids">Children<select id="rKids"></select></label>
+</div>
+<label for="rNote">A wish for Muffin or a note (optional)<textarea id="rNote" rows="3" placeholder="Allergies, a birthday wish..."></textarea></label>
+<p id="rErr" style="margin:0;color:#b0003a;font-weight:800" role="alert"></p>
+<button class="btn pink" type="submit">Send RSVP on WhatsApp</button>
+</form>
+</div>
+</div>
+</section>
+
+<section class="band photoband" id="photos">
+<div class="wrap two">
+<div>
+<h2>Share your party photos</h2>
+<p style="font-size:19px">Scan the code with your phone camera to add your photos and videos from the party to our shared album. We would love to see Muffin's day through your eyes.</p>
+<a class="btn white" id="photoLink" target="_blank" rel="noopener">Open the photo album</a>
+</div>
+<div class="qrcard">
+<div id="qr"></div>
+<p style="margin:12px 0 0;font:600 18px Fredoka,sans-serif">Scan me!</p>
+</div>
+</div>
+</section>
+
+<footer class="band">
+<p class="disp">See you there!</p>
+<p>Krishiv's (Muffin's) birthday · Wednesday 30 December 2026 · Edinburgh</p>
+<div class="row" style="justify-content:center;margin-top:8px"><a class="btn pink" id="shareWa" target="_blank" rel="noopener">Share the invite on WhatsApp</a><button class="btn white" type="button" id="copyLink">Copy link</button><a class="btn" href="#top">Back to the top</a></div>
+<p id="linkMsg" style="margin:12px 0 0;font-weight:800">krishiv.live</p>
+</footer>
+<canvas id="confetti"></canvas>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+/* ===== Party details: edit these ===== */
+const P={
+  age:null,                 // e.g. 3  -> "3rd Birthday"
+  start:null,               // e.g. "14:00" (Edinburgh time)
+  end:null,                 // e.g. "17:00"
+  venue:null,               // e.g. "Party venue name"
+  address:null,             // e.g. "Street, Edinburgh EH1 1AA"
+  host:"Piyush & family",
+  whatsapp:"",              // e.g. "447700900123" (no + or spaces)
+  photos:"",                // shared album link, e.g. Google Photos
+  site:"https://krishiv.live",
+  rsvpBy:"Sunday 20 December"
+};
+const $=id=>document.getElementById(id);
+const tbc=t=>'<span class="tbc">'+t+'</span>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+
+/* personal invite: add #Name to the link */
+const guest=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ').trim();
+const sections=['top','card','map','message','cake','game','rsvp','photos'];
+if(guest&&!sections.includes(guest)&&/^[\p{L} ]{1,30}$/u.test(guest)){$('dear').textContent='Dear '+guest+',';$('hello').textContent='Hey '+guest+', you\'re invited!';$('rName').value=guest}
+
+/* details */
+$('ageTxt').textContent=P.age?ord(P.age)+' Birthday':'Birthday';
+$('timeTxt').innerHTML=P.start?esc(P.start+(P.end?' to '+P.end:'')):tbc('to be confirmed');
+$('venueTxt').innerHTML=P.venue?esc(P.venue):tbc('to be confirmed');
+$('venueName').innerHTML=P.venue?esc(P.venue):tbc('Venue to be confirmed');
+$('venueAddr').innerHTML=P.address?esc(P.address):'Edinburgh';
+$('hostTxt').textContent=P.host;$('sigTxt').textContent=P.host;$('rsvpBy').textContent=P.rsvpBy;
+const q=encodeURIComponent([P.venue,P.address||'Edinburgh'].filter(Boolean).join(', '));
+$('mapLink').href='https://www.google.com/maps/search/?api=1&query='+q;
+$('dirLink').href='https://www.google.com/maps/dir/?api=1&destination='+q;
+
+/* countdown: Edinburgh is on GMT in December */
+const [sh,sm]=(P.start||'00:00').split(':').map(Number);
+const target=Date.UTC(2026,11,30,sh,sm);
+const endT=P.end?Date.UTC(2026,11,30,...P.end.split(':').map(Number)):Date.UTC(2026,11,31);
+if(!P.start)$('cdNote').textContent='until Muffin\'s big day!';
+const tick=()=>{let d=target-Date.now();
+  if(d<=0){$('cd').style.display='none';$('cdNote').textContent=Date.now()<endT?'It\'s party day! Happy birthday, Muffin!':'Thank you for celebrating with us!';return}
+  const s=Math.floor(d/1000);$('cdD').textContent=Math.floor(s/86400);$('cdH').textContent=Math.floor(s%86400/3600);$('cdM').textContent=Math.floor(s%3600/60);$('cdS').textContent=s%60};
+tick();setInterval(tick,1000);
+
+/* balloons */
+const cols=['#ff4f8b','#ffcf33','#7b5cff','#5fd3a6','#ff8a3d','#fff'];
+$('sky').innerHTML=Array.from({length:9},(_,i)=>{const w=40+(i*13)%30;return '<svg class="balloon" viewBox="0 0 60 140" style="left:'+(4+i*11)%96+'%;width:'+w+'px;fill:'+cols[i%cols.length]+';animation-duration:'+(14+(i*7)%10)+'s;animation-delay:-'+(i*2.3)+'s"><use href="#bal"/></svg>'}).join('');
+
+/* snow */
+const sc=$('snow'),sx=sc.getContext('2d');let flakes=[];
+const sizeSnow=()=>{sc.width=sc.clientWidth;sc.height=sc.clientHeight;flakes=Array.from({length:Math.round(sc.width/14)},()=>({x:Math.random()*sc.width,y:Math.random()*sc.height,r:1+Math.random()*3,v:.4+Math.random()*1.1,w:Math.random()*6}))};
+const snowRO=new ResizeObserver(sizeSnow);snowRO.observe(sc);
+const snow=()=>{sx.clearRect(0,0,sc.width,sc.height);sx.fillStyle='#fff';for(const f of flakes){f.y+=f.v;f.w+=.02;f.x+=Math.sin(f.w)*.5;if(f.y>sc.height){f.y=-5;f.x=Math.random()*sc.width}sx.beginPath();sx.arc(f.x,f.y,f.r,0,7);sx.fill()}if(!reduce)requestAnimationFrame(snow)};
+requestAnimationFrame(snow);
+
+/* confetti */
+const cc=$('confetti'),cx=cc.getContext('2d');let bits=[],running=false;
+const burst=(n=140)=>{cc.width=innerWidth;cc.height=innerHeight;if(reduce)return;for(let i=0;i<n;i++)bits.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:6+Math.random()*7,c:cols[i%5],r:Math.random()*6,t:0});if(!running){running=true;requestAnimationFrame(fly)}};
+const fly=()=>{cx.clearRect(0,0,cc.width,cc.height);bits=bits.filter(b=>b.y<cc.height+20&&b.t<240);for(const b of bits){b.t++;b.vy+=.32;b.vx*=.99;b.x+=b.vx;b.y+=b.vy;b.r+=.15;cx.save();cx.translate(b.x,b.y);cx.rotate(b.r);cx.fillStyle=b.c;cx.fillRect(-b.s/2,-b.s/4,b.s,b.s/2);cx.restore()}if(bits.length)requestAnimationFrame(fly);else{running=false;cx.clearRect(0,0,cc.width,cc.height)}};
+
+/* cake */
+const nC=P.age||1,cg=$('candles'),cake=$('cakeSvg');
+const cColors=['#7b5cff','#5fd3a6','#ff8a3d','#3fb2ff','#ffcf33'];
+cg.innerHTML=Array.from({length:nC},(_,i)=>{const x=150+(i-(nC-1)/2)*Math.min(30,140/nC);return '<rect x="'+(x-6)+'" y="52" width="12" height="46" rx="4" fill="'+cColors[i%5]+'" stroke="#1d1846" stroke-width="3"/><path class="flame" d="M'+x+' 22 Q'+(x+11)+' 38 '+x+' 50 Q'+(x-11)+' 38 '+x+' 22Z" fill="#ffb21e" stroke="#e85d00" stroke-width="2"/><circle class="smoke" cx="'+x+'" cy="40" r="7" fill="#ffffffaa"/>'}).join('');
+let wishes=0;try{wishes=+localStorage.getItem('muffinWishes')||0}catch(e){}
+const showW=()=>$('wishes').textContent=wishes?'You have made '+wishes+(wishes>1?' wishes':' wish')+' for Muffin!':'';
+showW();
+const blow=()=>{if(cake.classList.contains('out'))return;cake.classList.add('out');wishes++;try{localStorage.setItem('muffinWishes',wishes)}catch(e){}showW();burst()};
+cake.addEventListener('click',blow);cake.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();blow()}});
+$('relight').addEventListener('click',()=>cake.classList.remove('out'));
+
+/* game */
+const box=$('gameBox');let score=0,left=30,items=[],playing=false,timer,spawnT,last=0,best=0;
+try{best=+localStorage.getItem('muffinBest')||0}catch(e){}$('best').textContent=best;
+const spawn=()=>{if(!playing)return;const bad=Math.random()<.22;const el=document.createElement('button');el.type='button';el.className='item';el.setAttribute('aria-label',bad?'Broccoli':'Muffin');el.innerHTML='<svg viewBox="0 0 100 100"><use href="#'+(bad?'broc':'muf')+'"/></svg>';
+  const it={el,bad,x:Math.random()*(box.clientWidth-64),y:-64,v:1.4+Math.random()*1.6+(30-left)*.06};el.style.left=it.x+'px';el.style.top='0px';
+  el.addEventListener('pointerdown',e=>{e.preventDefault();if(!playing)return;score=Math.max(0,score+(bad?-2:1));$('score').textContent=score;const p=document.createElement('div');p.className='pop';p.textContent=bad?'-2':'+1';p.style.left=it.x+16+'px';p.style.top=it.y+'px';box.appendChild(p);setTimeout(()=>p.remove(),700);el.remove();it.dead=true});
+  box.appendChild(el);items.push(it);spawnT=setTimeout(spawn,Math.max(320,800-(30-left)*15))};
+const loop=t=>{if(!playing)return;const dt=last?Math.min(3,(t-last)/16.7):1;last=t;const H=box.clientHeight;for(const it of items){if(it.dead)continue;it.y+=it.v*dt;it.el.style.transform='translateY('+it.y+'px) rotate('+Math.sin(it.y/30)*10+'deg)';if(it.y>H){it.el.remove();it.dead=true}}items=items.filter(i=>!i.dead);requestAnimationFrame(loop)};
+const end=()=>{playing=false;clearInterval(timer);clearTimeout(spawnT);items.forEach(i=>i.el.remove());items=[];
+  if(score>best){best=score;try{localStorage.setItem('muffinBest',best)}catch(e){}$('best').textContent=best}
+  $('overTitle').textContent='Yum! You caught '+score+(score===1?' muffin':' muffins')+'!';$('overText').textContent=score>=best&&score>0?'That is your best score! Can you beat it?':'Your best is '+best+'. Try again?';$('play').textContent='Play again';$('over').style.display='';if(score>0)burst(80)};
+$('play').addEventListener('click',()=>{score=0;left=30;last=0;$('score').textContent=0;$('time').textContent=30;$('over').style.display='none';playing=true;spawn();requestAnimationFrame(loop);
+  timer=setInterval(()=>{left--;$('time').textContent=left;if(left<=0)end()},1000)});
+
+/* rsvp */
+const opts=n=>Array.from({length:n},(_,i)=>'<option>'+i+'</option>').join('');
+$('rAdults').innerHTML=opts(9);$('rKids').innerHTML=opts(9);$('rAdults').value='2';$('rKids').value='1';
+$('rsvpForm').addEventListener('submit',e=>{e.preventDefault();const name=$('rName').value.trim();
+  if(!name){$('rErr').textContent='Please add your name so we know who is coming.';$('rName').focus();return}
+  const go=document.querySelector('input[name=go]:checked').value;
+  const lines=['RSVP for Krishiv (Muffin)\'s birthday, Wed 30 Dec 2026','From: '+name,'Answer: '+go];
+  if(!go.startsWith('Sorry'))lines.push('Adults: '+$('rAdults').value+', Children: '+$('rKids').value);
+  const note=$('rNote').value.trim();if(note)lines.push('Note: '+note);
+  const text=lines.join('\n');const wa='https://wa.me/'+P.whatsapp+'?text='+encodeURIComponent(text);
+  $('rsvpBox').innerHTML='<div class="done"><h3 style="font-size:30px">'+(go.startsWith('Sorry')?'We will miss you, ':'Yay! Thank you, ')+esc(name)+'!</h3><p style="margin-top:10px">Your answer is ready. Tap the button to send it on WhatsApp.</p><pre>'+esc(text)+'</pre><div class="row"><a class="btn pink" target="_blank" rel="noopener" href="'+esc(wa)+'">Send on WhatsApp</a><button class="btn white" type="button" id="copyR">Copy text</button></div><p id="copied" style="margin:10px 0 0;font-weight:800"></p></div>';
+  $('copyR').addEventListener('click',()=>{navigator.clipboard.writeText(text).then(()=>$('copied').textContent='Copied! Paste it into a message to us.',()=>$('copied').textContent='Could not copy, please select the text above.')});
+  if(!go.startsWith('Sorry'))burst(180)});
+
+/* share */
+const shareText='You are invited to Krishiv (Muffin)\'s birthday party on Wednesday 30 December 2026! All the details and RSVP: '+P.site;
+$('shareWa').href='https://wa.me/?text='+encodeURIComponent(shareText);
+$('copyLink').addEventListener('click',()=>{navigator.clipboard.writeText(P.site).then(()=>$('linkMsg').textContent='Link copied: krishiv.live',()=>$('linkMsg').textContent='Copy failed, the link is krishiv.live')});
+
+/* photos QR */
+const url=P.photos;
+if(url&&/^https:\/\//.test(url)){$('photoLink').href=url;try{new QRCode($('qr'),{text:url,width:440,height:440,colorDark:'#1d1846',colorLight:'#ffffff'})}catch(e){$('qr').textContent='QR code could not load'}}
+else{$('photoLink').style.display='none';try{new QRCode($('qr'),{text:'https://photos.google.com',width:440,height:440,colorDark:'#1d1846',colorLight:'#ffffff'})}catch(e){}const s=document.createElement('div');s.className='soon';s.textContent='Album link coming soon';$('qr').appendChild(s)}
+}
+</script>
+</body>
+</html>

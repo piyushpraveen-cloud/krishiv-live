@@ -139,14 +139,10 @@ footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
 .popper:active svg{transform:scale(.9)}
 .unlit .flame{display:none}
 .flyer{position:absolute;top:40px;left:0;z-index:4;display:flex;align-items:center;pointer-events:none;animation:fly 20s linear infinite;will-change:transform}
-@keyframes fly{0%{transform:translate(-105%,18px)}25%{transform:translate(20vw,0)}50%{transform:translate(45vw,14px)}75%{transform:translate(70vw,0)}100%{transform:translate(100vw,16px)}}
-.banner{position:relative;background:#fff8e6;color:var(--ink);border:3px solid var(--ink);border-radius:6px 14px 14px 6px;padding:8px 14px;font:600 clamp(14px,1.6vw,18px)/1.2 Fredoka,sans-serif;white-space:nowrap;box-shadow:0 4px 0 #1d184655;animation:flap 1.2s ease-in-out infinite alternate}
-@keyframes flap{to{transform:skewY(-2deg) translateY(3px)}}
+@keyframes fly{from{transform:translateX(-105%)}to{transform:translateX(100vw)}}
+.banner{position:relative;background:#fff8e6;color:var(--ink);border:3px solid var(--ink);border-radius:6px 14px 14px 6px;padding:8px 14px;font:600 clamp(14px,1.6vw,18px)/1.2 Fredoka,sans-serif;white-space:nowrap;box-shadow:0 4px 0 #1d184655}
 .rope{width:40px;height:2px;background:var(--ink);margin-right:-4px}
 .flyer svg{width:clamp(230px,28vw,330px);display:block}
-.deer{animation:gallop .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-.deer2{animation-delay:.22s}
-@keyframes gallop{to{transform:translateY(-5px) rotate(-3deg)}}
 .santaArm{transform-box:fill-box;transform-origin:10% 90%;animation:sw .6s ease-in-out infinite alternate}
 @keyframes sw{to{transform:rotate(-30deg)}}
 @media(max-width:600px){.flyer{top:40px}.banner{white-space:normal;max-width:52vw}}

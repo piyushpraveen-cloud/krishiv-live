@@ -38,7 +38,7 @@ nav a{flex:none;text-decoration:none;font:600 15px Fredoka,sans-serif;padding:8p
 nav a:hover{background:#ffffff22}
 nav a.logo{background:var(--pink)}
 /* hero */
-.hero{position:relative;background:linear-gradient(#2e8fe6,var(--sky) 45%,var(--sky2));color:#fff;overflow:hidden;padding-bottom:0}
+.hero{padding-top:clamp(130px,13vw,160px)!important;position:relative;background:linear-gradient(#2e8fe6,var(--sky) 45%,var(--sky2));color:#fff;overflow:hidden;padding-bottom:0}
 .hero .wrap{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:center;padding-bottom:clamp(150px,20vw,230px)}
 .hello{font:700 clamp(18px,2.4vw,24px) Fredoka,sans-serif;background:var(--pink);display:inline-block;padding:6px 16px;border-radius:999px;transform:rotate(-3deg);margin-bottom:14px;box-shadow:0 4px 0 #b3245a}
 .hero h1{font-size:clamp(52px,10vw,112px);text-shadow:0 6px 0 #1d184655}
@@ -138,30 +138,18 @@ footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
 .popper.r{right:max(3vw,10px);transform:scaleX(-1) rotate(-20deg)}
 .popper:active svg{transform:scale(.9)}
 .unlit .flame{display:none}
-.santa{position:fixed;right:8px;top:50px;z-index:40;display:flex;flex-direction:row-reverse;align-items:flex-start;gap:4px;transform:translateY(-150%);transition:transform .7s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
-.santa.in{transform:none}
-.santa button{pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;width:clamp(120px,16vw,180px)}
-.santa svg{display:block;width:100%}
-.santa .hop{transform-origin:100px 218px;animation:hop .9s ease-in-out infinite}
-@keyframes hop{0%,100%{transform:translateY(0) scale(1,1)}40%{transform:translateY(-10px) scale(.97,1.03)}70%{transform:translateY(2px) scale(1.04,.96)}}
-.santa .armR{transform-origin:148px 160px;animation:wave .5s ease-in-out infinite alternate}
-@keyframes wave{to{transform:rotate(-22deg)}}
-.santa .armL{transform-origin:52px 160px;animation:shake .35s ease-in-out infinite alternate}
-@keyframes shake{to{transform:rotate(14deg)}}
-.santa .pom{transform-box:fill-box;transform-origin:center;animation:pom .9s ease-in-out infinite alternate}
-@keyframes pom{to{transform:translate(-4px,6px)}}
-.santa .spark path{transform-box:fill-box;transform-origin:center;animation:spark 1.2s ease-in-out infinite alternate}
-.santa .spark path:nth-child(2n){animation-delay:.6s}
-@keyframes spark{from{transform:scale(.4) rotate(0);opacity:.4}to{transform:scale(1.2) rotate(45deg);opacity:1}}
-.santa.in button{animation:enter .9s ease-out}
-@keyframes enter{0%{transform:rotate(-200deg) scale(.3)}70%{transform:rotate(15deg) scale(1.1)}100%{transform:none}}
-.say{pointer-events:auto;position:relative;margin-top:clamp(40px,6vw,70px);max-width:min(270px,62vw);background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:20px;padding:12px 14px;font:600 17px/1.3 Fredoka,sans-serif;box-shadow:0 5px 0 var(--ink);opacity:0;transform:scale(.6);transform-origin:right top;transition:opacity .3s,transform .3s}
-.say.show{opacity:1;transform:none}
-.say:before{content:"";position:absolute;right:-20px;top:16px;border:8px solid transparent;border-left:12px solid var(--ink)}
-.say small{display:block;margin-top:6px;font:700 13px Nunito,sans-serif;color:#7b5cff}
-.say .x{position:absolute;top:-12px;left:-12px;width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);background:var(--sun);font:700 15px/1 Nunito,sans-serif;cursor:pointer;padding:0}
-.sleigh{position:absolute;top:60px;left:-260px;width:240px;z-index:2;pointer-events:none;animation:sleigh 16s linear infinite}
-@keyframes sleigh{0%{transform:translate(0,30px)}50%{transform:translate(60vw,-10px)}100%{transform:translate(calc(100vw + 300px),20px)}}
+.flyer{position:absolute;top:40px;left:0;z-index:4;display:flex;align-items:center;pointer-events:none;animation:fly 20s linear infinite;will-change:transform}
+@keyframes fly{0%{transform:translate(-105%,18px)}25%{transform:translate(20vw,0)}50%{transform:translate(45vw,14px)}75%{transform:translate(70vw,0)}100%{transform:translate(100vw,16px)}}
+.banner{position:relative;background:#fff8e6;color:var(--ink);border:3px solid var(--ink);border-radius:6px 14px 14px 6px;padding:8px 14px;font:600 clamp(14px,1.6vw,18px)/1.2 Fredoka,sans-serif;white-space:nowrap;box-shadow:0 4px 0 #1d184655;animation:flap 1.2s ease-in-out infinite alternate}
+@keyframes flap{to{transform:skewY(-2deg) translateY(3px)}}
+.rope{width:40px;height:2px;background:var(--ink);margin-right:-4px}
+.flyer svg{width:clamp(230px,28vw,330px);display:block}
+.deer{animation:gallop .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.deer2{animation-delay:.22s}
+@keyframes gallop{to{transform:translateY(-5px) rotate(-3deg)}}
+.santaArm{transform-box:fill-box;transform-origin:10% 90%;animation:sw .6s ease-in-out infinite alternate}
+@keyframes sw{to{transform:rotate(-30deg)}}
+@media(max-width:600px){.flyer{top:40px}.banner{white-space:normal;max-width:52vw}}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
 @media(max-width:760px){
 .hero .wrap{grid-template-columns:1fr;text-align:center}
@@ -253,7 +241,20 @@ footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
 </svg>
 <canvas id="snow"></canvas>
 <div class="lights" id="lights" aria-hidden="true"></div>
-<svg class="sleigh" viewBox="0 0 240 70" aria-hidden="true"><g fill="#1d1846"><path d="M10 40 q8 -14 20 -8 l14 -10 l3 6 l-8 8 q6 10 -4 16 l-2 12 h-5 l1 -12 h-14 l-3 12 h-5 l2 -14 q-6 -2 -3 -10z"/><path d="M70 40 q8 -14 20 -8 l14 -10 l3 6 l-8 8 q6 10 -4 16 l-2 12 h-5 l1 -12 h-14 l-3 12 h-5 l2 -14 q-6 -2 -3 -10z"/><path d="M130 30 h70 q10 0 12 -14 l6 2 q-2 26 -20 28 h-66z"/><path d="M128 52 h90 q8 0 10 -8 l4 2 q-3 12 -14 12 h-90z"/></g><circle cx="47" cy="23" r="3" fill="#ff4f8b"/><path d="M36 36 L134 36" stroke="#1d1846" stroke-width="1.5"/><circle cx="168" cy="16" r="9" fill="#ffe0c2"/><path d="M158 14 q10 -18 22 -2z" fill="#d7263d"/><rect x="156" y="22" width="24" height="12" rx="4" fill="#d7263d"/></svg>
+<div class="flyer" id="flyer" aria-live="polite"><div class="banner" id="banner">Ho ho HOLD ON! Muffin's birthday is just round the corner!</div><div class="rope"></div><svg viewBox="0 -24 330 124" aria-hidden="true">
+<path d="M150 62 L196 56 M150 62 L250 52" stroke="#1d1846" stroke-width="2"/>
+<g class="deer deer1" transform="translate(176 0)"><path d="M0 70 q0 -18 22 -20 h22 q14 0 18 -14 l6 -10 q8 -4 12 4 q2 10 -8 14 l-6 14 q-2 14 -14 18 h-30 q-14 0 -22 -6z" fill="#a0612c" stroke="#1d1846" stroke-width="3"/><path d="M8 74 l-6 22 M20 76 l2 22 M46 74 l-4 22 M58 72 l6 22" stroke="#1d1846" stroke-width="5" stroke-linecap="round"/><path d="M68 24 l-4 -14 l-6 4 M64 12 l2 -8 M74 22 l6 -14 l6 2 M80 8 l-2 -6" stroke="#6b3f1a" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="72" cy="30" r="2.5" fill="#1d1846"/><circle cx="82" cy="34" r="3.5" fill="#1d1846"/><path d="M40 50 q6 8 0 16" stroke="#e3263b" stroke-width="5" fill="none"/></g><g class="deer deer2" transform="translate(240 0)"><path d="M0 70 q0 -18 22 -20 h22 q14 0 18 -14 l6 -10 q8 -4 12 4 q2 10 -8 14 l-6 14 q-2 14 -14 18 h-30 q-14 0 -22 -6z" fill="#a0612c" stroke="#1d1846" stroke-width="3"/><path d="M8 74 l-6 22 M20 76 l2 22 M46 74 l-4 22 M58 72 l6 22" stroke="#1d1846" stroke-width="5" stroke-linecap="round"/><path d="M68 24 l-4 -14 l-6 4 M64 12 l2 -8 M74 22 l6 -14 l6 2 M80 8 l-2 -6" stroke="#6b3f1a" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="72" cy="30" r="2.5" fill="#1d1846"/><circle cx="82" cy="34" r="5" fill="#ff2e2e" stroke="#1d1846" stroke-width="2"/><path d="M40 50 q6 8 0 16" stroke="#e3263b" stroke-width="5" fill="none"/></g>
+<path d="M14 40 h104 q20 0 26 -20 l8 2 q-4 40 -36 44 h-96 q-10 0 -10 -12z" fill="#e3263b" stroke="#1d1846" stroke-width="4" stroke-linejoin="round"/>
+<path d="M16 52 h110" stroke="#ffcf33" stroke-width="4"/>
+<path d="M6 92 h126 q16 0 18 -14 M30 70 v22 M106 70 v22" stroke="#ffcf33" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M44 40 q-2 -22 20 -26 q22 4 20 26z" fill="#e3263b" stroke="#1d1846" stroke-width="3"/>
+<circle cx="64" cy="10" r="13" fill="#ffd2b0" stroke="#1d1846" stroke-width="3"/>
+<path d="M51 12 q2 20 13 22 q11 -2 13 -22 q-6 6 -13 6 q-7 0 -13 -6z" fill="#fff" stroke="#1d1846" stroke-width="2.5"/>
+<circle cx="59" cy="7" r="1.8" fill="#1d1846"/><circle cx="69" cy="7" r="1.8" fill="#1d1846"/><circle cx="64" cy="12" r="3" fill="#ff8a8a"/>
+<path d="M50 2 q8 -22 30 -12 l4 10 l-8 -2 q-8 -6 -14 2z" fill="#e3263b" stroke="#1d1846" stroke-width="3" stroke-linejoin="round"/><rect x="48" y="-1" width="32" height="7" rx="3.5" fill="#fff" stroke="#1d1846" stroke-width="2.5"/><circle cx="86" cy="2" r="4.5" fill="#fff" stroke="#1d1846" stroke-width="2.5"/>
+<g class="santaArm"><path d="M80 30 q14 -6 16 -22" stroke="#e3263b" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="96" cy="6" r="5" fill="#fff" stroke="#1d1846" stroke-width="2.5"/></g>
+<rect x="18" y="22" width="24" height="20" rx="4" fill="#5fd3a6" stroke="#1d1846" stroke-width="3"/><path d="M30 22 v20 M18 32 h24" stroke="#ff4f8b" stroke-width="3"/>
+</svg></div>
 <button class="popper l" type="button" id="popL" aria-label="Party popper, tap to pop"><svg viewBox="0 0 100 100"><path d="M20 92 L46 30 L72 56Z" fill="#ffcf33" stroke="#1d1846" stroke-width="5" stroke-linejoin="round"/><path d="M30 68 L56 44 M26 80 L62 50" stroke="#ff4f8b" stroke-width="6"/><ellipse cx="59" cy="43" rx="18" ry="8" transform="rotate(45 59 43)" fill="#7b5cff" stroke="#1d1846" stroke-width="4"/></svg></button>
 <button class="popper r" type="button" id="popR" aria-label="Party popper, tap to pop"><svg viewBox="0 0 100 100"><path d="M20 92 L46 30 L72 56Z" fill="#5fd3a6" stroke="#1d1846" stroke-width="5" stroke-linejoin="round"/><path d="M30 68 L56 44 M26 80 L62 50" stroke="#ff4f8b" stroke-width="6"/><ellipse cx="59" cy="43" rx="18" ry="8" transform="rotate(45 59 43)" fill="#ffcf33" stroke="#1d1846" stroke-width="4"/></svg></button>
 </header>
@@ -397,32 +398,6 @@ footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
 <div class="row" style="justify-content:center;margin-top:8px"><a class="btn pink" id="shareWa" target="_blank" rel="noopener">Share the invite on WhatsApp</a><button class="btn white" type="button" id="copyLink">Copy link</button><a class="btn" href="#top">Back to the top</a></div>
 <p id="linkMsg" style="margin:12px 0 0;font-weight:800">krishiv.live</p>
 </footer>
-<div class="santa" id="santa">
-<button type="button" id="santaBtn" aria-label="Santa, tap for another message"><svg viewBox="0 0 200 220">
-<g class="spark"><path d="M20 40 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" fill="#ffcf33"/><path d="M180 20 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3z" fill="#fff"/><path d="M186 120 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z" fill="#ffcf33"/><path d="M12 130 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3z" fill="#fff"/></g>
-<g class="hop">
-<path d="M42 218 Q36 150 100 138 Q164 150 158 218Z" fill="#e3263b" stroke="#1d1846" stroke-width="5"/>
-<path d="M70 150 Q100 170 130 150" stroke="#ff6b7d" stroke-width="6" fill="none" stroke-linecap="round"/>
-<rect x="40" y="186" width="120" height="16" fill="#1d1846"/><rect x="86" y="182" width="28" height="24" rx="5" fill="#ffcf33" stroke="#1d1846" stroke-width="4"/><rect x="95" y="190" width="10" height="8" fill="#1d1846"/>
-<path d="M100 138 V218" stroke="#fff" stroke-width="12"/>
-<g class="armL"><path d="M52 160 Q22 138 26 96" stroke="#e3263b" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M26 112 h0" stroke="#fff" stroke-width="22" stroke-linecap="round"/><circle cx="26" cy="90" r="12" fill="#fff" stroke="#1d1846" stroke-width="4"/><g class="bell"><path d="M14 72 Q26 44 38 72Z" fill="#ffcf33" stroke="#1d1846" stroke-width="4"/><circle cx="26" cy="76" r="4" fill="#1d1846"/></g></g>
-<g class="armR"><path d="M148 160 Q178 138 174 96" stroke="#e3263b" stroke-width="20" fill="none" stroke-linecap="round"/><circle cx="174" cy="88" r="12" fill="#fff" stroke="#1d1846" stroke-width="4"/></g>
-<circle cx="100" cy="92" r="42" fill="#ffd2b0" stroke="#1d1846" stroke-width="5"/>
-<g fill="#fff" stroke="#1d1846" stroke-width="4"><circle cx="62" cy="108" r="16"/><circle cx="138" cy="108" r="16"/><circle cx="72" cy="132" r="18"/><circle cx="128" cy="132" r="18"/><circle cx="100" cy="142" r="20"/></g>
-<path d="M62 108 Q100 150 138 108 Q130 124 100 126 Q70 124 62 108Z" fill="#fff"/>
-<path d="M84 112 Q100 140 116 112Z" fill="#a3122a" stroke="#1d1846" stroke-width="4" stroke-linejoin="round"/><path d="M92 124 Q100 118 108 124 Q100 132 92 124Z" fill="#ff6b7d"/>
-<path d="M70 106 Q84 94 100 104 Q116 94 130 106 Q116 114 100 108 Q84 114 70 106Z" fill="#fff" stroke="#1d1846" stroke-width="4" stroke-linejoin="round"/>
-<circle cx="100" cy="96" r="9" fill="#ff8a8a" stroke="#1d1846" stroke-width="3"/>
-<path d="M74 82 q8 -8 16 0 M110 82 q8 -8 16 0" stroke="#1d1846" stroke-width="5" fill="none" stroke-linecap="round"/>
-<path d="M72 70 q10 -8 20 -2 M108 68 q10 -6 20 2" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
-<circle cx="70" cy="98" r="8" fill="#ff8fa3" opacity=".8"/><circle cx="130" cy="98" r="8" fill="#ff8fa3" opacity=".8"/>
-<path d="M54 62 Q66 6 126 10 Q170 16 178 60 L150 64 Q146 46 134 40 Q140 56 146 66Z" fill="#e3263b" stroke="#1d1846" stroke-width="5" stroke-linejoin="round"/>
-<rect x="50" y="56" width="100" height="20" rx="10" fill="#fff" stroke="#1d1846" stroke-width="5"/>
-<circle class="pom" cx="178" cy="62" r="13" fill="#fff" stroke="#1d1846" stroke-width="5"/>
-</g>
-</svg></button>
-<div class="say" id="say" role="status"><span id="sayTxt"></span><small>Tap Santa for more</small><button class="x" type="button" id="sayX" aria-label="Close Santa">x</button></div>
-</div>
 <canvas id="confetti"></canvas>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -548,21 +523,16 @@ const pop=el=>{const r=el.getBoundingClientRect();burst(90,r.left+r.width*(el.id
 setTimeout(()=>{pop($('popL'));pop($('popR'))},900);
 let popN=0;const popT=setInterval(()=>{if(++popN>3){clearInterval(popT);return}const t=$('top').getBoundingClientRect();if(t.bottom>0){pop($('popL'));pop($('popR'))}},12000);
 
-/* santa */
+/* santa's flying banner */
 {const days=Math.max(0,Math.ceil((Date.UTC(2026,11,30)-Date.now())/864e5));
 const lines=["Ho ho HOLD ON! Muffin's birthday is just round the corner!",
-"I checked my list twice. Muffin is on the NICE list. Obviously!",
-(days>1?"Only "+days+" sleeps":"Almost no sleeps")+" till the party. Even my reindeer are counting!",
-"Rudolph asked if there will be cake. I said there will be LOTS of cake.",
-"I'm squeezing Muffin's party in between Christmas and New Year. Wouldn't miss it!",
-"Mrs Claus says I can't eat ALL the cake. We'll see about that. Ho ho ho!",
-"Don't forget to RSVP. Even Santa has to RSVP!"];
-let k=0,closed=false;const say=$('say'),st=$('sayTxt');
-const show=()=>{st.textContent=lines[k%lines.length];k++;say.classList.add('show')};
-setTimeout(()=>{$('santa').classList.add('in');setTimeout(show,700)},1500);
-const auto=setInterval(()=>{if(closed){clearInterval(auto);return}say.classList.remove('show');setTimeout(show,300)},9000);
-$('santaBtn').addEventListener('click',()=>{closed=false;say.classList.remove('show');setTimeout(show,200);burst(40,innerWidth-80,140,-1)});
-$('sayX').addEventListener('click',()=>{closed=true;say.classList.remove('show')});}
+"I checked my list twice. Muffin is on the NICE list!",
+(days>1?"Only "+days+" sleeps":"Almost no sleeps")+" till Muffin's party!",
+"Rudolph asked about cake. I said LOTS of cake!",
+"Squeezing in Muffin's party before New Year. Wouldn't miss it!",
+"Mrs Claus says I can't eat ALL the cake. We'll see!",
+"Don't forget to RSVP. Even Santa RSVPs!"];
+let k=1;$('flyer').addEventListener('animationiteration',e=>{if(e.target.id==='flyer'){$('banner').textContent=lines[k%lines.length];k++}});}
 
 /* share */
 const shareText='You are invited to Krishiv (Muffin)\'s birthday party on Wednesday 30 December 2026! All the details and RSVP: '+P.site;

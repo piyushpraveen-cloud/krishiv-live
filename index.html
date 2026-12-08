@@ -138,17 +138,17 @@ footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
 .popper.r{right:max(3vw,10px);transform:scaleX(-1) rotate(-20deg)}
 .popper:active svg{transform:scale(.9)}
 .unlit .flame{display:none}
-.santa{position:fixed;left:8px;bottom:0;z-index:40;display:flex;align-items:flex-end;gap:4px;transform:translateY(120%);transition:transform .7s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.santa{position:fixed;right:8px;top:50px;z-index:40;display:flex;flex-direction:row-reverse;align-items:flex-start;gap:4px;transform:translateY(-150%);transition:transform .7s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
 .santa.in{transform:none}
 .santa button{pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;width:clamp(96px,14vw,150px)}
 .santa svg{display:block;width:100%}
 .santa .wave{transform-origin:118px 120px;animation:wave 1s ease-in-out infinite}
 @keyframes wave{50%{transform:rotate(-18deg)}}
-.say{pointer-events:auto;position:relative;margin-bottom:clamp(70px,10vw,110px);max-width:min(270px,62vw);background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:20px;padding:12px 14px;font:600 17px/1.3 Fredoka,sans-serif;box-shadow:0 5px 0 var(--ink);opacity:0;transform:scale(.6);transform-origin:left bottom;transition:opacity .3s,transform .3s}
+.say{pointer-events:auto;position:relative;margin-top:clamp(40px,6vw,70px);max-width:min(270px,62vw);background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:20px;padding:12px 14px;font:600 17px/1.3 Fredoka,sans-serif;box-shadow:0 5px 0 var(--ink);opacity:0;transform:scale(.6);transform-origin:right top;transition:opacity .3s,transform .3s}
 .say.show{opacity:1;transform:none}
-.say:before{content:"";position:absolute;left:-14px;bottom:16px;border:8px solid transparent;border-right:12px solid var(--ink)}
+.say:before{content:"";position:absolute;right:-20px;top:16px;border:8px solid transparent;border-left:12px solid var(--ink)}
 .say small{display:block;margin-top:6px;font:700 13px Nunito,sans-serif;color:#7b5cff}
-.say .x{position:absolute;top:-12px;right:-12px;width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);background:var(--sun);font:700 15px/1 Nunito,sans-serif;cursor:pointer;padding:0}
+.say .x{position:absolute;top:-12px;left:-12px;width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);background:var(--sun);font:700 15px/1 Nunito,sans-serif;cursor:pointer;padding:0}
 .sleigh{position:absolute;top:60px;left:-260px;width:240px;z-index:2;pointer-events:none;animation:sleigh 16s linear infinite}
 @keyframes sleigh{0%{transform:translate(0,30px)}50%{transform:translate(60vw,-10px)}100%{transform:translate(calc(100vw + 300px),20px)}}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
@@ -388,7 +388,6 @@ footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
 </footer>
 <div class="santa" id="santa">
 <button type="button" id="santaBtn" aria-label="Santa, tap for another message"><svg viewBox="0 0 150 170">
-<ellipse cx="72" cy="166" rx="56" ry="6" fill="#1d184633"/>
 <path d="M22 170 Q20 112 72 104 Q124 112 122 170Z" fill="#d7263d" stroke="#1d1846" stroke-width="4"/>
 <rect x="22" y="140" width="100" height="12" fill="#1d1846"/><rect x="62" y="138" width="20" height="16" rx="3" fill="#ffcf33" stroke="#1d1846" stroke-width="3"/>
 <path d="M72 104 L72 170" stroke="#fff" stroke-width="10"/>
@@ -543,7 +542,7 @@ let k=0,closed=false;const say=$('say'),st=$('sayTxt');
 const show=()=>{st.textContent=lines[k%lines.length];k++;say.classList.add('show')};
 setTimeout(()=>{$('santa').classList.add('in');setTimeout(show,700)},1500);
 const auto=setInterval(()=>{if(closed){clearInterval(auto);return}say.classList.remove('show');setTimeout(show,300)},9000);
-$('santaBtn').addEventListener('click',()=>{closed=false;say.classList.remove('show');setTimeout(show,200);burst(40,70,innerHeight-160,1)});
+$('santaBtn').addEventListener('click',()=>{closed=false;say.classList.remove('show');setTimeout(show,200);burst(40,innerWidth-80,140,-1)});
 $('sayX').addEventListener('click',()=>{closed=true;say.classList.remove('show')});}
 
 /* share */

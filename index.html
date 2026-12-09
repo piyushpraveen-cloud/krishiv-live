@@ -728,7 +728,7 @@ function placeHats(ctx,list,sx=1,sy=1,ox=0,oy=0){
     const b=d.boundingBox,k=d.keypoints||[];
     let ang=0;
     if(k.length>=2){const W=sx/sy;ang=Math.atan2((k[1].y-k[0].y)*1,(k[1].x-k[0].x)*W);if(Math.abs(ang)>Math.PI/2)ang+=Math.PI;ang=Math.max(-.6,Math.min(.6,ang))}
-    const w=b.width*sx*1.05,cx=ox+(b.originX+b.width/2)*sx,top=oy+(b.originY+b.height*.08)*sy;
+    const w=b.width*sx*.95,cx=ox+(b.originX+b.width/2)*sx,top=oy+(b.originY-b.height*.14)*sy;
     hat(ctx,cx-Math.sin(ang)*b.height*sy*.05,top,w,ang,i);
   });
 }

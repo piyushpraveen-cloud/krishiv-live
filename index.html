@@ -193,6 +193,24 @@ footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
 .dots i.on{background:var(--sun);transform:scale(1.3)}
 .sbar .btn{min-height:44px;padding:6px 16px}
 @media (prefers-reduced-motion:reduce){.page.turn,.ph img{animation:none}}
+
+/* photo booth */
+.boothband{background:linear-gradient(160deg,#7b5cff,#3fb2ff);color:#fff}
+.booth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:28px;align-items:center}
+.stage{position:relative;aspect-ratio:4/5;border:5px solid var(--ink);border-radius:26px;overflow:hidden;background:#1d1846;box-shadow:0 10px 0 var(--ink)}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .mir{transform:scaleX(-1)}
+.stage .ph0{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;font:600 20px Fredoka,sans-serif}
+.stage .cnt{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font:700 160px Fredoka,sans-serif;color:#fff;text-shadow:0 6px 0 var(--ink)}
+.stage .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.stage .flash.go{animation:flash .5s ease-out}
+@keyframes flash{from{opacity:1}to{opacity:0}}
+#bResult{position:static;width:100%;height:auto;border:5px solid var(--ink);border-radius:20px;box-shadow:0 10px 0 var(--ink);display:none;background:#fff}
+.bctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.bnote{font-size:15px;opacity:.95;margin-top:12px}
+.ph0[hidden],.bctl[hidden],.bnote[hidden]{display:none!important}
+.bfile{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+@media (max-width:760px){.booth{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -219,7 +237,7 @@ footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
 </svg>
 
 <nav><div class="in">
-<a class="logo" href="#top">Muffin's party</a><a href="#story">Story</a><a href="#card">Invitation</a><a href="#map">Map</a><a href="#message">Message</a><a href="#cake">Cake</a><a href="#game">Game</a><a href="#rsvp">RSVP</a><a href="#photos">Photos</a>
+<a class="logo" href="#top">Muffin's party</a><a href="#story">Story</a><a href="#card">Invitation</a><a href="#map">Map</a><a href="#message">Message</a><a href="#cake">Cake</a><a href="#game">Game</a><a href="#booth">Photo booth</a><a href="#rsvp">RSVP</a><a href="#photos">Photos</a>
 </div></nav>
 
 <header class="band hero" id="top">
@@ -385,6 +403,29 @@ footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
 <p id="overText" style="margin:0;font-weight:700">Muffins are worth 1 point. Broccoli takes away 2!</p>
 <button class="btn pink" id="play" type="button">Start game</button>
 </div>
+</div>
+</div>
+</section>
+
+<section class="band boothband" id="booth">
+<div class="wrap booth">
+<div>
+<div class="stage" id="bStage">
+<video id="bVid" class="mir" playsinline muted></video>
+<canvas id="bLive" class="mir"></canvas>
+<div class="ph0" id="bIdle"><svg viewBox="0 0 100 100" width="90" aria-hidden="true"><use href="#muf"/></svg><span>Party hats are waiting for you!</span></div>
+<div class="cnt" id="bCnt"></div><div class="flash" id="bFlash"></div>
+</div>
+<canvas id="bResult" width="1080" height="1350" aria-label="Your party photo"></canvas>
+</div>
+<div>
+<h2>Muffin's party photo booth</h2>
+<p style="font-size:19px">Strike a pose! We'll pop a birthday hat on every face, throw a party around you and add a silly caption.</p>
+<div class="bctl" id="bStartRow"><button class="btn pink" type="button" id="bStart">Start the camera</button><label class="btn white" for="bFile">Use a photo instead</label><input class="bfile" type="file" id="bFile" accept="image/*"></div>
+<div class="bctl" id="bSnapRow" hidden><button class="btn pink" type="button" id="bSnap">Snap! 📸</button><button class="btn white" type="button" id="bFlip">Switch camera</button></div>
+<div class="bctl" id="bDoneRow" hidden><button class="btn pink" type="button" id="bSave">Save photo</button><button class="btn" type="button" id="bShare" hidden>Share</button><button class="btn white" type="button" id="bCap">New caption</button><button class="btn white" type="button" id="bAgain">Take another</button></div>
+<p class="bnote" id="bMsg" role="status">Your photo stays on your phone. Nothing is uploaded unless you choose to share it.</p>
+<p class="bnote" id="bAlbum" hidden>Love it? <a id="bAlbumLink" target="_blank" rel="noopener" style="color:#fff;font-weight:700">Add it to the party album</a> so Krishiv can see it too!</p>
 </div>
 </div>
 </section>
@@ -599,7 +640,7 @@ const fancyQR=(box,text)=>{const tmp=document.createElement('div');const q=new Q
   const E=(x,y,col)=>'<rect x="'+(o+x*u+u/2)+'" y="'+(o+y*u+u/2)+'" width="'+(6*u)+'" height="'+(6*u)+'" rx="'+(2.2*u)+'" fill="none" stroke="'+col+'" stroke-width="'+u+'"/><rect x="'+(o+(x+2)*u)+'" y="'+(o+(y+2)*u)+'" width="'+(3*u)+'" height="'+(3*u)+'" rx="'+u+'" fill="#ffcf33" stroke="#1d1846" stroke-width="3"/>';
   const L=lr*2*u+16,lx=S/2-L/2;
   box.innerHTML='<svg viewBox="0 0 '+S+' '+S+'" role="img" aria-label="QR code for the shared photo album"><defs><linearGradient id="qg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4f8b"/><stop offset=".55" stop-color="#7b5cff"/><stop offset="1" stop-color="#1d1846"/></linearGradient></defs><rect width="'+S+'" height="'+S+'" rx="26" fill="#fff"/><g fill="url(#qg)">'+d+'</g>'+E(0,0,'#ff4f8b')+E(n-7,0,'#7b5cff')+E(0,n-7,'#7b5cff')+'<rect x="'+lx+'" y="'+lx+'" width="'+L+'" height="'+L+'" rx="22" fill="#fff" stroke="#ff4f8b" stroke-width="4"/><use href="#muf" x="'+(lx+8)+'" y="'+(lx+6)+'" width="'+(L-16)+'" height="'+(L-16)+'"/></svg>'};
-const url=P.photos;
+const url=P.photos;window.__album=url;$('bAlbumLink').href=url;
 if(url&&/^https:\/\//.test(url)){$('photoAdd').href=url;$('photoView').href=url;$('qrLink').href=url;$('qrLink').textContent=url.replace(/^https:\/\//,'');try{fancyQR($('qr'),url)}catch(e){try{$('qr').innerHTML='';new QRCode($('qr'),{text:url,width:440,height:440,colorDark:'#1d1846',colorLight:'#ffffff'})}catch(x){$('qr').textContent='QR code could not load'}}}
 else{$('photoBtns').style.display='none';const s=document.createElement('div');s.className='soon';s.textContent='Album link coming soon';$('qr').appendChild(s)}
 
@@ -638,6 +679,160 @@ const STORY=[{"img": "story/01.jpg", "tag": "January", "cap": "Hello, world! I'm
  draw();
  new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)auto();else clearTimeout(timer)}),{threshold:.4}).observe(pg);
 })();
+}
+</script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const VER='0.10.14',CDN='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@'+VER;
+const MODEL='https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite';
+const CAPS=["Official cake tester reporting for duty! Happy 1st Birthday, Krishiv!","I came for the cake. Oh, and Happy 1st Birthday, Krishiv!","Party hat: ON. Dance moves: loading... Happy 1st Birthday, Krishiv!","Krishiv is ONE and I'm still the baby of the party! Happy Birthday!","Dressed up for the VIP: Very Important Pudding. Happy 1st Birthday, Krishiv!","Muffin turned ONE. I just turned up! Happy Birthday, Krishiv!","Blink and they're one! Happy 1st Birthday, Krishiv!"];
+let det=null,detMode=null,stream=null,facing='user',raf=0,img=null,faces=[],capI=Math.floor(Math.random()*CAPS.length),mirrored=true,busy=false;
+const msg=t=>$('bMsg').textContent=t;
+async function loadDet(mode){
+  if(!det){
+    const v=await import(CDN+'/vision_bundle.mjs');
+    const fs=await v.FilesetResolver.forVisionTasks(CDN+'/wasm');
+    const mk=d=>v.FaceDetector.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL,delegate:d},runningMode:'IMAGE',minDetectionConfidence:.45});
+    try{det=await mk('GPU')}catch(e){det=await mk('CPU')}
+    detMode='IMAGE';
+  }
+  if(detMode!==mode){await det.setOptions({runningMode:mode});detMode=mode}
+  return det;
+}
+function hat(ctx,cx,top,w,ang,hue){
+  // cone party hat whose brim centre is (cx,top), width w
+  const h=w*1.15;
+  ctx.save();ctx.translate(cx,top);ctx.rotate(ang);
+  const g=ctx.createLinearGradient(-w/2,0,w/2,0);
+  const C=[['#ff4f8b','#ffcf33'],['#3fb2ff','#ffffff'],['#7b5cff','#5fd3a6'],['#ffcf33','#ff4f8b']][hue%4];
+  g.addColorStop(0,C[0]);g.addColorStop(1,C[0]);
+  ctx.beginPath();ctx.moveTo(-w/2,0);ctx.lineTo(0,-h);ctx.lineTo(w/2,0);ctx.quadraticCurveTo(0,w*.12,-w/2,0);ctx.closePath();
+  ctx.fillStyle=g;ctx.fill();
+  ctx.save();ctx.clip();ctx.strokeStyle=C[1];ctx.lineWidth=w*.09;
+  for(let k=-3;k<4;k++){ctx.beginPath();ctx.moveTo(k*w*.28-w,0);ctx.lineTo(k*w*.28+w*.3,-h);ctx.stroke()}
+  ctx.fillStyle='rgba(255,255,255,.9)';for(let k=0;k<6;k++){ctx.beginPath();ctx.arc((k%3-1)*w*.18,-h*(.25+.18*Math.floor(k/3)+.04*(k%3)),w*.035,0,7);ctx.fill()}
+  ctx.restore();
+  ctx.lineWidth=Math.max(2,w*.035);ctx.strokeStyle='#1d1846';
+  ctx.beginPath();ctx.moveTo(-w/2,0);ctx.lineTo(0,-h);ctx.lineTo(w/2,0);ctx.quadraticCurveTo(0,w*.12,-w/2,0);ctx.stroke();
+  // fluffy brim
+  ctx.fillStyle='#fff';for(let k=0;k<=8;k++){const x=-w/2+k*w/8;ctx.beginPath();ctx.arc(x,w*.02,w*.085,0,7);ctx.fill();ctx.stroke()}
+  ctx.fillStyle='#fff';for(let k=0;k<=8;k++){const x=-w/2+k*w/8;ctx.beginPath();ctx.arc(x,w*.02,w*.07,0,7);ctx.fill()}
+  // pompom
+  ctx.fillStyle='#ffcf33';ctx.beginPath();ctx.arc(0,-h,w*.13,0,7);ctx.fill();ctx.stroke();
+  ctx.restore();
+}
+function placeHats(ctx,list,sx=1,sy=1,ox=0,oy=0){
+  list.forEach((d,i)=>{
+    const b=d.boundingBox,k=d.keypoints||[];
+    let ang=0;
+    if(k.length>=2){const W=sx/sy;ang=Math.atan2((k[1].y-k[0].y)*1,(k[1].x-k[0].x)*W);if(Math.abs(ang)>Math.PI/2)ang+=Math.PI;ang=Math.max(-.6,Math.min(.6,ang))}
+    const w=b.width*sx*1.05,cx=ox+(b.originX+b.width/2)*sx,top=oy+(b.originY+b.height*.08)*sy;
+    hat(ctx,cx-Math.sin(ang)*b.height*sy*.05,top,w,ang,i);
+  });
+}
+// live preview
+async function startCam(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg('This browser cannot open the camera. Use "Use a photo instead".');return}
+  try{
+    msg('Asking for the camera...');
+    if(stream)stream.getTracks().forEach(t=>t.stop());
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280},height:{ideal:1600}},audio:false});
+  }catch(e){msg('Camera blocked. Allow camera access in your browser, or use "Use a photo instead".');return}
+  const v=$('bVid');v.srcObject=stream;await v.play();
+  mirrored=facing==='user';v.classList.toggle('mir',mirrored);$('bLive').classList.toggle('mir',mirrored);
+  showStage();$('bIdle').hidden=true;$('bStartRow').hidden=true;$('bSnapRow').hidden=false;
+  msg('Loading party hats...');
+  try{await loadDet('VIDEO');msg('Looking good! Press Snap when ready.')}catch(e){msg('Hats could not load, but you can still snap a party photo!')}
+  loop();
+}
+function loop(){
+  cancelAnimationFrame(raf);
+  const v=$('bVid'),c=$('bLive'),ctx=c.getContext('2d');
+  const step=()=>{
+    if(!stream)return;
+    if(v.videoWidth&&(c.width!==v.videoWidth)){c.width=v.videoWidth;c.height=v.videoHeight}
+    ctx.clearRect(0,0,c.width,c.height);
+    if(det&&detMode==='VIDEO'&&v.readyState>=2){try{faces=det.detectForVideo(v,performance.now()).detections;placeHats(ctx,faces)}catch(e){}}
+    raf=requestAnimationFrame(step);
+  };step();
+}
+function showStage(){$('bStage').style.display='';$('bResult').style.display='none'}
+function stopCam(){cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+async function snap(){
+  if(busy)return;busy=true;
+  const c=$('bCnt');c.style.display='flex';
+  for(const n of ['3','2','1']){c.textContent=n;await new Promise(r=>setTimeout(r,800))}
+  c.style.display='none';$('bFlash').classList.remove('go');void $('bFlash').offsetWidth;$('bFlash').classList.add('go');
+  const v=$('bVid'),t=document.createElement('canvas');t.width=v.videoWidth;t.height=v.videoHeight;
+  const x=t.getContext('2d');if(mirrored){x.translate(t.width,0);x.scale(-1,1)}x.drawImage(v,0,0);
+  stopCam();busy=false;await compose(t);
+}
+async function fromFile(f){
+  if(!f)return;
+  const u=URL.createObjectURL(f),im=new Image();im.src=u;
+  try{await im.decode()}catch(e){msg('That photo could not be opened. Try another one.');return}
+  const t=document.createElement('canvas');const sc=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));
+  t.width=Math.round(im.naturalWidth*sc);t.height=Math.round(im.naturalHeight*sc);t.getContext('2d').drawImage(im,0,0,t.width,t.height);
+  URL.revokeObjectURL(u);stopCam();await compose(t);
+}
+async function compose(src){
+  img=src;msg('Adding party hats...');
+  try{await loadDet('IMAGE');faces=det.detect(src).detections}catch(e){faces=[]}
+  try{await document.fonts.load('700 52px Fredoka')}catch(e){}
+  draw();
+  $('bStage').style.display='none';$('bResult').style.display='block';
+  $('bStartRow').hidden=true;$('bSnapRow').hidden=true;$('bDoneRow').hidden=false;$('bAlbum').hidden=!window.__album;
+  $('bShare').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([new Blob()],'a.png',{type:'image/png'})]}));
+  msg(faces.length?('Ta-da! '+faces.length+(faces.length>1?' party hats':' party hat')+' delivered.'):'Ta-da! (No faces spotted, so the hat is on the photo.)');
+  $('bResult').scrollIntoView({block:'center',behavior:'smooth'});
+}
+function rr(x,a,b,w,h,r){x.beginPath();x.roundRect?x.roundRect(a,b,w,h,r):x.rect(a,b,w,h)}
+function draw(){
+  const c=$('bResult'),x=c.getContext('2d'),W=1080,H=1350;
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#3fb2ff');g.addColorStop(1,'#7b5cff');x.fillStyle=g;x.fillRect(0,0,W,H);
+  // sparkle dots
+  let seed=7;const R=()=>(seed=(seed*9301+49297)%233280)/233280;
+  x.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<80;i++){x.beginPath();x.arc(R()*W,R()*H,1+R()*4,0,7);x.fill()}
+  // photo area
+  const PX=60,PY=120,PW=960,PH=960;
+  x.save();x.shadowColor='rgba(29,24,70,.5)';x.shadowOffsetY=12;x.fillStyle='#fff';rr(x,PX-14,PY-14,PW+28,PH+28,34);x.fill();x.restore();
+  x.save();rr(x,PX,PY,PW,PH,24);x.clip();
+  const s=Math.max(PW/img.width,PH/img.height),dw=img.width*s,dh=img.height*s,ox=PX+(PW-dw)/2,oy=PY+(PH-dh)/2;
+  x.drawImage(img,ox,oy,dw,dh);
+  if(faces.length)placeHats(x,faces,s,s,ox,oy);else hat(x,PX+PW/2,PY+PH*.3,PW*.28,0,0);
+  x.restore();
+  // bunting
+  const cols=['#ff4f8b','#ffcf33','#5fd3a6','#ffffff','#7b5cff'];
+  x.strokeStyle='#1d1846';x.lineWidth=4;x.beginPath();x.moveTo(0,22);x.quadraticCurveTo(W/2,70,W,22);x.stroke();
+  for(let i=0;i<13;i++){const bx=i*86+6,t=(bx+40)/W,by=22+4*48*t*(1-t);x.fillStyle=cols[i%5];x.beginPath();x.moveTo(bx,by);x.lineTo(bx+76,by+2);x.lineTo(bx+38,by+74);x.closePath();x.fill();x.stroke()}
+  // balloons
+  const bal=(bx,by,r,c)=>{x.strokeStyle='#1d1846';x.lineWidth=3;x.beginPath();x.moveTo(bx,by+r*1.2);x.bezierCurveTo(bx-20,by+r*2,bx+20,by+r*2.6,bx,by+r*3.4);x.stroke();
+    x.fillStyle=c;x.beginPath();x.ellipse(bx,by,r*.85,r,0,0,7);x.fill();x.lineWidth=4;x.stroke();x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(bx-r*.3,by-r*.35,r*.18,r*.3,-.5,0,7);x.fill()};
+  bal(70,930,62,'#ff4f8b');bal(150,1010,48,'#ffcf33');bal(1010,920,62,'#5fd3a6');bal(935,1000,46,'#7b5cff');
+  // confetti
+  for(let i=0;i<70;i++){const cx=R()*W,cy=R()*H;if(cx>PX+40&&cx<PX+PW-40&&cy>PY+40&&cy<PY+PH-40&&R()<.8)continue;x.save();x.translate(cx,cy);x.rotate(R()*6);x.fillStyle=cols[i%5];x.fillRect(-9,-4,18,8);x.restore()}
+  // caption banner
+  x.save();x.shadowColor='rgba(29,24,70,.6)';x.shadowOffsetY=8;x.fillStyle='#fff';rr(x,40,1110,1000,190,40);x.fill();x.restore();
+  x.lineWidth=5;x.strokeStyle='#1d1846';rr(x,40,1110,1000,190,40);x.stroke();
+  x.fillStyle='#1d1846';x.textAlign='center';x.textBaseline='middle';
+  const txt=CAPS[capI];let fs=52,lines;
+  do{x.font='700 '+fs+'px Fredoka, Nunito, sans-serif';lines=[];let cur='';for(const w of txt.split(' ')){const t=(cur+' '+w).trim();if(x.measureText(t).width>920&&cur){lines.push(cur);cur=w}else cur=t}lines.push(cur);fs-=4}while(lines.length>2&&fs>30);
+  const lh=fs*1.25;lines.forEach((l,i)=>{x.fillStyle=i===lines.length-1?'#ff4f8b':'#1d1846';x.fillText(l,W/2,1205+(i-(lines.length-1)/2)*lh)});
+  x.font='700 30px Fredoka, sans-serif';x.fillStyle='#fff';x.textAlign='right';x.fillText('krishiv.live',W-50,1330);
+  x.textAlign='left';x.fillText('30 Dec 2026',50,1330);
+}
+function blob(){return new Promise(r=>$('bResult').toBlob(r,'image/jpeg',.92))}
+$('bStart').onclick=startCam;
+$('bFlip').onclick=()=>{facing=facing==='user'?'environment':'user';startCam()};
+$('bSnap').onclick=snap;
+$('bFile').onchange=e=>fromFile(e.target.files[0]);
+$('bCap').onclick=()=>{capI=(capI+1)%CAPS.length;draw()};
+$('bAgain').onclick=()=>{$('bDoneRow').hidden=true;$('bAlbum').hidden=true;$('bFile').value='';showStage();$('bIdle').hidden=false;$('bStartRow').hidden=false;msg('Your photo stays on your phone. Nothing is uploaded unless you choose to share it.')};
+$('bSave').onclick=async()=>{const b=await blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='krishiv-party-photo.jpg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg('Saved! Check your downloads or photos.')};
+$('bShare').onclick=async()=>{const b=await blob();try{await navigator.share({files:[new File([b],'krishiv-party-photo.jpg',{type:'image/jpeg'})],text:'Happy 1st Birthday, Krishiv! 🎂 krishiv.live'})}catch(e){}};
+window.__boothCompose=compose;
 }
 </script>
 </body>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muffin's Birthday Party</title>
-<meta name="claude:search" content="A bright, animated children's birthday party invitation website with a live countdown, an invitation card, the party date and day, a venue map with a Google Maps button, a personal message, a tap-the-candles cake, a catch-the-muffins game, an RSVP form that emails the hosts, and a QR code for sharing party photos. Snowy castle skyline, floating balloons and confetti, like an illustrated party poster.">
+<meta name="claude:search" content="A bright, animated children's birthday party invitation website with a live countdown, an invitation card, the party date and day, a venue map with a Google Maps button, a personal message, a kiss-the-cake candles game, a catch-the-muffins game, an RSVP form that emails the hosts, and a QR code for sharing party photos. Snowy castle skyline, floating balloons and confetti, like an illustrated party poster.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -356,11 +356,11 @@ footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
 <div class="wrap two">
 <div>
 <h2>Make a wish for Muffin!</h2>
-<p style="font-size:19px">Press the button to light the candles, then tap the cake to blow them out and make a wish for Krishiv.</p>
+<p style="font-size:19px">Press the button to light the candles, then kiss the cake to blow them out and make a wish for Krishiv. 😘</p>
 <div class="row"><button class="btn" id="relight" type="button">Light the candles</button></div>
 <p id="wishes" style="margin-top:14px;font-weight:800"></p>
 </div>
-<svg class="cake unlit" id="cakeSvg" viewBox="0 0 300 260" role="button" tabindex="0" aria-label="Birthday cake, tap to blow out the candles">
+<svg class="cake unlit" id="cakeSvg" viewBox="0 0 300 260" role="button" tabindex="0" aria-label="Birthday cake, kiss it to blow out the candles">
 <ellipse cx="150" cy="242" rx="130" ry="14" fill="#1d184655"/>
 <rect x="30" y="226" width="240" height="12" rx="6" fill="#fff"/>
 <rect x="50" y="150" width="200" height="80" rx="16" fill="#ffcf33" stroke="#1d1846" stroke-width="5"/>
@@ -428,6 +428,8 @@ footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
 <div class="qrcard">
 <div id="qr"></div>
 <p style="margin:12px 0 0;font:600 18px Fredoka,sans-serif">Scan me!</p>
+<p style="margin:10px 0 0;font-size:15px">On your phone? Tap the link:</p>
+<a id="qrLink" href="https://photos.app.goo.gl/zicB8xs3LV4GuouZ7" target="_blank" rel="noopener" style="display:block;margin-top:4px;font-weight:700;color:var(--grape);overflow-wrap:anywhere;font-size:16px;min-height:44px;line-height:1.4">photos.app.goo.gl/zicB8xs3LV4GuouZ7</a>
 </div>
 </div>
 </section>
@@ -596,7 +598,7 @@ const fancyQR=(box,text)=>{const tmp=document.createElement('div');const q=new Q
   const L=lr*2*u+16,lx=S/2-L/2;
   box.innerHTML='<svg viewBox="0 0 '+S+' '+S+'" role="img" aria-label="QR code for the shared photo album"><defs><linearGradient id="qg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4f8b"/><stop offset=".55" stop-color="#7b5cff"/><stop offset="1" stop-color="#1d1846"/></linearGradient></defs><rect width="'+S+'" height="'+S+'" rx="26" fill="#fff"/><g fill="url(#qg)">'+d+'</g>'+E(0,0,'#ff4f8b')+E(n-7,0,'#7b5cff')+E(0,n-7,'#7b5cff')+'<rect x="'+lx+'" y="'+lx+'" width="'+L+'" height="'+L+'" rx="22" fill="#fff" stroke="#ff4f8b" stroke-width="4"/><use href="#muf" x="'+(lx+8)+'" y="'+(lx+6)+'" width="'+(L-16)+'" height="'+(L-16)+'"/></svg>'};
 const url=P.photos;
-if(url&&/^https:\/\//.test(url)){$('photoAdd').href=url;$('photoView').href=url;try{fancyQR($('qr'),url)}catch(e){try{$('qr').innerHTML='';new QRCode($('qr'),{text:url,width:440,height:440,colorDark:'#1d1846',colorLight:'#ffffff'})}catch(x){$('qr').textContent='QR code could not load'}}}
+if(url&&/^https:\/\//.test(url)){$('photoAdd').href=url;$('photoView').href=url;$('qrLink').href=url;$('qrLink').textContent=url.replace(/^https:\/\//,'');try{fancyQR($('qr'),url)}catch(e){try{$('qr').innerHTML='';new QRCode($('qr'),{text:url,width:440,height:440,colorDark:'#1d1846',colorLight:'#ffffff'})}catch(x){$('qr').textContent='QR code could not load'}}}
 else{$('photoBtns').style.display='none';const s=document.createElement('div');s.className='soon';s.textContent='Album link coming soon';$('qr').appendChild(s)}
 
 /* storybook */

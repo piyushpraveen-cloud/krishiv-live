@@ -344,9 +344,10 @@ footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
 <div class="msg">
 <svg viewBox="0 0 100 100" width="170" aria-hidden="true"><use href="#muf"/></svg>
 <div class="bubble">
-<p id="msgTxt">Our little Muffin is growing up so fast! This year has been full of giggles, new words and big adventures, and the best part has been sharing it with all of you. Please come and celebrate with cake, games and lots of fun. Your love means the world to Krishiv and to us.</p>
-<p class="sig">Love, <span id="sigTxt"></span></p>
-<p class="draft" id="draftNote">Draft message, to be replaced with your own words.</p>
+<p id="msgTxt">One year ago, a tiny bundle arrived in Edinburgh and turned our whole world upside down, in the best possible way. Since then there have been sleepless nights, first smiles, big belly laughs and far too many photos on our phones.</p>
+<p>Far from home, so many of you became our family. You brought food, advice, cuddles and lots of love when we needed it most. Muffin's first birthday wouldn't feel complete without you.</p>
+<p>So please come, eat cake, dance a little and make memories with us. We would be truly honoured by your presence.</p>
+<p class="sig">With love, <span id="sigTxt"></span></p>
 </div>
 </div>
 </section>
@@ -483,7 +484,7 @@ $('timeTxt').innerHTML=P.timeText?esc(P.timeText):tbc('to be confirmed');
 $('venueTxt').innerHTML=P.venue?esc(P.venue):tbc('to be confirmed');
 $('venueName').innerHTML=P.venue?esc(P.venue):tbc('Venue to be confirmed');
 $('venueAddr').innerHTML=P.address?esc(P.address):'Edinburgh';
-$('hostTxt').textContent=P.host;$('sigTxt').textContent=P.host;$('rsvpBy').textContent=P.rsvpBy;
+$('hostTxt').textContent=P.host;$('sigTxt').textContent='Piyush, Neha & Muffin';$('rsvpBy').textContent=P.rsvpBy;
 const q=encodeURIComponent([P.venue,P.address||'Edinburgh'].filter(Boolean).join(', '));
 $('mapLink').href='https://www.google.com/maps/search/?api=1&query='+q;
 $('dirLink').href='https://www.google.com/maps/dir/?api=1&destination='+q;

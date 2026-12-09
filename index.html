@@ -356,7 +356,7 @@ footer .disp{font-size:clamp(28px,4vw,40px);color:var(--sun)}
 <div class="wrap two">
 <div>
 <h2>Make a wish for Muffin!</h2>
-<p style="font-size:19px">Press the button to light the candles, then kiss the cake to blow them out and make a wish for Krishiv. 😘</p>
+<p style="font-size:19px">Press the button to light the candles, then <span id="cakeVerb">kiss the cake</span> to blow them out and make a wish for Krishiv. <span id="cakeEmoji">😘</span></p>
 <div class="row"><button class="btn" id="relight" type="button">Light the candles</button></div>
 <p id="wishes" style="margin-top:14px;font-weight:800"></p>
 </div>
@@ -524,6 +524,8 @@ cg.innerHTML=Array.from({length:nC},(_,i)=>{const x=150+(i-(nC-1)/2)*Math.min(30
 let wishes=0;try{wishes=+localStorage.getItem('muffinWishes')||0}catch(e){}
 const showW=()=>$('wishes').textContent=wishes?'You have made '+wishes+(wishes>1?' wishes':' wish')+' for Muffin!':'';
 showW();
+
+if(!matchMedia('(pointer:coarse)').matches){$('cakeVerb').textContent='click the cake';$('cakeEmoji').textContent='';$('cakeSvg').setAttribute('aria-label','Birthday cake, click to blow out the candles')}
 const blow=()=>{if(cake.classList.contains('out')||cake.classList.contains('unlit')){if(cake.classList.contains('unlit'))$('wishes').textContent='Press "Light the candles" first!';return}cake.classList.add('out');wishes++;try{localStorage.setItem('muffinWishes',wishes)}catch(e){}showW();burst()};
 cake.addEventListener('click',blow);cake.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();blow()}});
 $('relight').addEventListener('click',()=>{cake.classList.remove('out','unlit');$('relight').textContent='Light the candles again';showW();cake.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})});
